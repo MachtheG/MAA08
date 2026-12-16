@@ -1,44 +1,82 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useContent } from "@/content/useContent";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { DraftNote } from "@/components/ui/Status";
+import { buttonClass } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { Field, inputOnMistCls as inputCls } from "./fields";
+
+type Errors = Partial<Record<"name" | "phone" | "email", string>>;
+
+/** Kenyan mobile numbers: 07…, 01…, or +254 / 254 followed by 9 digits. */
+const PHONE = /^(?:\+?254|0)(?:7|1)\d{8}$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function VolunteerForm() {
   const { t } = useLanguage();
   const { constituencies } = useContent();
-  const [submitted, setSubmitted] = useState(false);
   const f = t.ui.volunteerForm;
+  const v = t.dawn.form;
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const summaryRef = useRef<HTMLParagraphElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    // NOTE: No backend wired. This only demonstrates the UX.
-    // Connect to a real endpoint / CRM (and add spam protection) before launch.
-    setSubmitted(true);
+  function validate(data: FormData): Errors {
+    const e: Errors = {};
+    const name = String(data.get("name") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").replace(/[\s-]/g, "");
+    const email = String(data.get("email") ?? "").trim();
+    if (name.length < 2) e.name = v.nameError;
+    if (!PHONE.test(phone)) e.phone = v.phoneError;
+    if (email && !EMAIL.test(email)) e.email = v.emailError;
+    return e;
   }
 
-  if (submitted) {
+  function onBlur(field: keyof Errors, form: HTMLFormElement | null) {
+    if (!form || !(field in errors)) return;
+    const next = validate(new FormData(form));
+    setErrors((prev) => ({ ...prev, [field]: next[field] }));
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const found = validate(new FormData(form));
+    setErrors(found);
+    const first = (Object.keys(found) as (keyof Errors)[])[0];
+    if (first) {
+      summaryRef.current?.focus();
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setStatus("sending");
+    // CONFIRM endpoint: no backend is connected. Nothing is sent or stored.
+    // Wire this to the campaign's CRM / email service (with spam protection)
+    // before launch, e.g. await fetch("/api/volunteer", { method: "POST", body }).
+    await new Promise((r) => setTimeout(r, 450));
+    setStatus("done");
+    requestAnimationFrame(() => doneRef.current?.focus());
+  }
+
+  if (status === "done") {
     return (
-      <div role="status" className="rounded-page bg-page-alt p-6 sm:p-10">
-        <div className="grid size-12 place-items-center rounded-control bg-flag-green text-sand-50">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-            <path
-              d="M4 11l5 5 9-10"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-        <h3 className="mt-5 text-heading text-ink-900">
-          {f.thanksHeading}
-        </h3>
-        <p className="mt-3 max-w-measure text-ink-700">{f.thanksBody}</p>
+      <div ref={doneRef} tabIndex={-1} role="status" className="rounded-[var(--radius-card)] bg-mist p-8 outline-none sm:p-12">
+        <span className="grid size-14 place-items-center rounded-full bg-paper text-navy">
+          <Icon name="check" size={28} />
+        </span>
+        <h3 className="mt-6 text-h3">{f.thanksHeading}</h3>
+        <p className="mt-3 max-w-[52ch] text-muted">{v.successBody}</p>
+        <DraftNote className="mt-6 !bg-paper">{f.demoNote}</DraftNote>
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-6 min-h-11 font-bold text-flag-green-dark underline decoration-2 underline-offset-4"
+          onClick={() => {
+            setStatus("idle");
+            setErrors({});
+          }}
+          className={buttonClass("link", "md", "mt-6 underline")}
         >
           {f.submitAnother}
         </button>
@@ -46,34 +84,58 @@ export function VolunteerForm() {
     );
   }
 
+  const hasErrors = Object.values(errors).some(Boolean);
+  const describe = (id: keyof Errors, hint?: boolean) =>
+    errors[id] ? `v-${id}-error` : hint ? `v-${id}-hint` : undefined;
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-page bg-page-alt p-5 sm:p-8 lg:p-10"
-    >
+    <form noValidate onSubmit={handleSubmit} className="rounded-[var(--radius-card)] bg-mist p-6 sm:p-10">
+      <p ref={summaryRef} tabIndex={-1} role="alert" className={`outline-none ${hasErrors ? "mb-6 rounded-[var(--radius-input)] bg-paper px-4 py-3 font-semibold text-plum" : "sr-only"}`}>
+        {hasErrors ? v.summary : ""}
+      </p>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label={f.fullName} htmlFor="v-name" required>
-          <input id="v-name" name="name" type="text" required autoComplete="name" className={inputCls} />
+        <Field label={f.fullName} htmlFor="v-name" required requiredLabel={v.required} error={errors.name}>
+          <input
+            id="v-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            aria-required="true"
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={describe("name")}
+            onBlur={(e) => onBlur("name", e.currentTarget.form)}
+            className={inputCls}
+          />
         </Field>
-        <Field label={f.phone} htmlFor="v-phone" required>
+        <Field label={f.phone} htmlFor="v-phone" required requiredLabel={v.required} error={errors.phone} hint="0712 345 678">
           <input
             id="v-phone"
             name="phone"
             type="tel"
-            required
+            inputMode="tel"
             autoComplete="tel"
-            placeholder="0712 345 678"
+            aria-required="true"
+            aria-invalid={errors.phone ? true : undefined}
+            aria-describedby={describe("phone", true)}
+            onBlur={(e) => onBlur("phone", e.currentTarget.form)}
+            className={`${inputCls} tabular`}
+          />
+        </Field>
+        <Field label={f.email} htmlFor="v-email" error={errors.email}>
+          <input
+            id="v-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={describe("email")}
+            onBlur={(e) => onBlur("email", e.currentTarget.form)}
             className={inputCls}
           />
         </Field>
-        <Field label={f.email} htmlFor="v-email">
-          <input id="v-email" name="email" type="email" autoComplete="email" className={inputCls} />
-        </Field>
         <Field label={f.constituency} htmlFor="v-ward">
-          <select id="v-ward" name="ward" className={inputCls} defaultValue="">
-            <option value="" disabled>
-              {f.selectPlaceholder}
-            </option>
+          <select id="v-ward" name="ward" defaultValue="" className={`${inputCls} appearance-none`}>
+            <option value="">{f.selectPlaceholder}</option>
             {constituencies.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -83,58 +145,25 @@ export function VolunteerForm() {
         </Field>
       </div>
 
-      <fieldset className="mt-6">
-        <legend className="font-bold text-ink-900">{f.howHelp}</legend>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+      <fieldset className="mt-8">
+        <legend className="font-semibold text-ink">{f.howHelp}</legend>
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           {f.interests.map((it) => (
             <label
               key={it}
-              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-control bg-page px-3.5 py-2.5 text-ink-800 transition-colors hover:bg-page-deep has-[:checked]:bg-page-deep"
+              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[var(--radius-input)] bg-paper px-4 py-2.5 text-ink ring-1 ring-rule transition-shadow has-[:checked]:ring-[1.5px] has-[:checked]:ring-navy"
             >
-              <input
-                type="checkbox"
-                name="interests"
-                value={it}
-                className="size-5 shrink-0 accent-flag-green"
-              />
+              <input type="checkbox" name="interests" value={it} className="size-5 shrink-0 accent-[var(--navy)]" />
               <span className="min-w-0">{it}</span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <button
-        type="submit"
-        className="mt-8 min-h-14 w-full rounded-control bg-ink-900 px-6 text-[1.0625rem] font-bold text-sand-50 transition-[background-color,transform] duration-(--duration-quick) hover:bg-flag-green-dark active:scale-[0.98] sm:w-auto sm:px-10"
-      >
-        {f.submit}
+      <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "lg", "mt-9 w-full disabled:opacity-70 sm:w-auto")}>
+        {status === "sending" ? v.sending : f.submit}
       </button>
-      <p className="mt-3 text-small text-ink-700">{f.demoNote}</p>
+      <DraftNote className="mt-5 !bg-paper">{f.demoNote}</DraftNote>
     </form>
-  );
-}
-
-const inputCls =
-  "min-h-12 w-full rounded-control border-[1.5px] border-ink-900 bg-page px-3.5 text-ink-900 user-invalid:border-flag-red";
-
-function Field({
-  label,
-  htmlFor,
-  required,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  required?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label htmlFor={htmlFor} className="mb-2 block font-bold text-ink-900">
-        {label}
-        {required && <span aria-hidden="true" className="ml-0.5 text-flag-red">*</span>}
-      </label>
-      {children}
-    </div>
   );
 }

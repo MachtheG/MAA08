@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { VisionContent } from "./VisionContent";
 
 export const metadata: Metadata = {
-  title: "Vision for Wajir",
-  description:
-    "A draft framework of priorities for Wajir County — water, livestock, health, education, roads, and peace — for the campaign to review and approve.",
+  title: "Vision",
+  description: "A vision for Wajir: six priorities — water and drought resilience, livestock, health, education, roads and connectivity, and peace and good governance.",
+  alternates: { canonical: "/vision" },
+  openGraph: { title: "Vision · Affey for Governor 2027", description: "A vision for Wajir: six priorities — water and drought resilience, livestock, health, education, roads and connectivity, and peace and good governance.", url: "/vision" },
 };
 
 export default function VisionPage() {

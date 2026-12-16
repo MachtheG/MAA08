@@ -5,86 +5,117 @@ import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { StatusBadge } from "@/components/ui/Status";
+import { DraftNote } from "@/components/ui/Status";
+import { Icon } from "@/components/ui/Icon";
 import { useContent } from "@/content/useContent";
-import { candidatePlates } from "@/content/imagery";
+import { educationSource, recordSources } from "@/content/candidate";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { PRESENTATION_MODE } from "@/lib/site";
 
-const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
-
-/** An entry endorsed on the page: a drawn tick in the margin, the entry beside it. */
-function Entry({ title, detail, tone, i }: { title: string; detail: string; tone: "green" | "ochre"; i: number }) {
+function SourceLink({ url, label, text }: { url: string; label: string; text: string }) {
   return (
-    <li data-reveal style={delay((i % 2) * 80)} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4">
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" className={tone === "green" ? "text-flag-green" : "text-ochre-700"}>
-        <path d="M5 14.5 11.5 21 23 7.5" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-      </svg>
-      <div>
-        <h3 className="text-lead text-ink-900">{title}</h3>
-        <p className="mt-1.5 max-w-measure text-text-muted">{detail}</p>
-      </div>
-    </li>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-navy underline-offset-4 hover:text-plum hover:underline"
+    >
+      {text}: {label}
+      <span aria-hidden="true">↗</span>
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
   );
 }
 
+/** Milestones and achievements; every entry with a public source links to it. */
 export function RecordContent() {
   const { t } = useLanguage();
   const { recordVerified, countyAchievements, profile } = useContent();
+  const src = t.dawn.record.source;
 
   return (
     <>
-      <PageHero kicker={t.ui.record.kicker} title={t.ui.record.title} intro={t.ui.record.intro} image={candidatePlates.diplomacy.src} imageAlt={candidatePlates.diplomacy.alt} imagePosition="50% 30%" narrow />
+      <PageHero kicker={t.ui.record.kicker} title={t.ui.record.title} intro={PRESENTATION_MODE ? t.dawn.presentation.recordIntro : t.ui.record.intro} arch={{ alt: t.dawn.hero.portraitAlt }} />
 
-      <section className="bg-page py-section">
+      <section className="bg-mist py-section">
         <Container>
-          <SectionHead title={t.ui.record.nationalKicker} aside={<StatusBadge status="verified" />} />
-          <ul className="mt-block grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:ml-[25%]">
+          <SectionHead kicker={t.dawn.timeline.kicker} title={t.ui.record.nationalKicker} />
+          <ul className="mt-block grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {recordVerified.map((r, i) => (
-              <Entry key={r.title} title={r.title} detail={r.detail} tone="green" i={i} />
+              <li
+                key={r.title}
+                data-reveal
+                style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}
+                className="flex flex-col rounded-[var(--radius-card)] bg-paper p-7 ring-1 ring-rule"
+              >
+                <Icon name="check" className="text-plum" />
+                <h3 className="mt-5 font-sans text-[1.1875rem] font-semibold leading-snug text-navy">{r.title}</h3>
+                <p className="mt-2 text-muted">{r.detail}</p>
+                {recordSources[i] && <SourceLink url={recordSources[i].url} label={recordSources[i].label} text={src} />}
+              </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      {/* Education and languages: one facing page, a tone step from the last. */}
-      <section className="bg-page-alt py-section">
-        <Container className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10">
-          <div data-reveal className="lg:col-span-4 lg:col-start-4">
-            <h2 className="font-display text-lead text-figure">{t.ui.record.educationKicker}</h2>
-            <ul className="mt-6 space-y-6">
-              {profile.education.map((e) => (
-                <li key={e.degree}>
-                  <p className="font-display text-lead text-ink-900">{e.degree}</p>
-                  <p className="mt-1 text-text-muted">{e.institution}</p>
+      {/* CONFIRM: every figure in this section is unsourced (see
+          src/content/candidate.ts). It is hidden in presentation mode until
+          the campaign supplies a source for each entry. */}
+      {!PRESENTATION_MODE && (
+        <section className="bg-paper py-section">
+          <Container>
+            <SectionHead kicker={t.ui.record.kicker} title={t.ui.record.countyKicker} />
+            <DraftNote className="mt-6 max-w-[60ch]">
+              To confirm — each figure below needs a public source before launch.
+            </DraftNote>
+            <ul className="mt-block grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {countyAchievements.map((r, i) => (
+                <li
+                  key={r.title}
+                  data-reveal
+                  style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}
+                  className="rounded-[var(--radius-card)] bg-paper p-7 ring-1 ring-rule"
+                >
+                  <h3 className="font-sans text-[1.1875rem] font-semibold leading-snug text-navy">{r.title}</h3>
+                  <p className="mt-2 text-muted">{r.detail}</p>
                 </li>
               ))}
             </ul>
+          </Container>
+        </section>
+      )}
+
+      <section className={`${PRESENTATION_MODE ? "bg-paper" : "bg-mist"} py-section`}>
+        <Container className="grid gap-12 md:grid-cols-2 lg:gap-16">
+          <div data-reveal>
+            <p className="kicker">{t.ui.record.educationKicker}</p>
+            <ul className="mt-6 space-y-6">
+              {profile.education.map((e) => (
+                <li key={e.degree}>
+                  <p className="font-display text-h3 font-bold">{e.degree}</p>
+                  <p className="mt-1 text-muted">{e.institution}</p>
+                </li>
+              ))}
+            </ul>
+            <SourceLink url={educationSource.url} label={educationSource.label} text={src} />
           </div>
-          <div data-reveal style={delay(100)} className="lg:col-span-4">
-            <h2 className="font-display text-lead text-figure">{t.ui.record.languagesKicker}</h2>
-            <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+          <div data-reveal>
+            <p className="kicker">{t.ui.record.languagesKicker}</p>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
               {profile.languages.map((l) => (
-                <li key={l} className="font-display text-heading text-ink-900">
+                <li key={l} className="rounded-pill bg-paper px-5 py-2.5 font-display text-[1.25rem] font-semibold text-navy ring-1 ring-rule">
                   {l}
                 </li>
               ))}
             </ul>
           </div>
-        </Container>
-      </section>
-
-      <section className="bg-page py-section">
-        <Container>
-          <SectionHead title={t.ui.record.countyKicker} aside={<StatusBadge status="verified" />} />
-          <ul className="mt-block grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:ml-[25%]">
-            {countyAchievements.map((r, i) => (
-              <Entry key={r.title} title={r.title} detail={r.detail} tone="ochre" i={i} />
-            ))}
-          </ul>
-
-          <div className="mt-block flex flex-col gap-3 sm:flex-row lg:ml-[25%]">
-            <Button href="/vision" variant="secondary">{t.ui.record.ctaVision}</Button>
-            <Button href="/story" variant="quiet">{t.ui.record.ctaStory}</Button>
+          <div className="flex flex-wrap gap-3 border-t border-rule pt-10 md:col-span-2">
+            <Button href="/vision" variant="primary" size="lg" arrow>
+              {t.ui.record.ctaVision}
+            </Button>
+            <Button href="/story" variant="outline" size="lg">
+              {t.ui.record.ctaStory}
+            </Button>
           </div>
         </Container>
       </section>
