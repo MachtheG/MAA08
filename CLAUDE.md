@@ -32,7 +32,11 @@ Tailwind's default palette is reset (`--color-*: initial`); only these exist.
 
 Fonts: **Unbounded** (`font-display`, 600–900, never below 18px; 900 for
 AFFEY) and **Instrument Sans** (`font-sans`, 400–700; body 17–18px, 1.6,
-~68ch). No other font. Kicker: 13px, 600, uppercase, 0.18em, plum (`.kicker`).
+~68ch). No other font. Kicker: 13px, 600, uppercase, 0.18em, plum (`.kicker`),
+plain as in the kit (no dash before it). The slogan is set in capitals, as
+in the kit: "A NEW DAWN FOR WAJIR." Small details (countdown, index numbers)
+use Instrument Sans so Unbounded never runs below 18px. Sun rays are uniform
+round-ended bars; the portrait arch is plain dawn sky.
 Type scale: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-lead`,
 `text-body`, `text-small` (fluid clamps in `tokens.css`).
 

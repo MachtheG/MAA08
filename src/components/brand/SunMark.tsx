@@ -20,8 +20,8 @@ export const SUN = {
 
 export const RAY_ANGLES = [162, 134, 106, 74, 46, 18] as const;
 
-/** A tapered ray pointing straight up from the sun's centre, rounded at both ends. */
-const RAY_PATH = `M -3.4 ${-SUN.rayInner} L -2.1 ${-SUN.rayOuter} A 2.1 2.1 0 0 1 2.1 ${-SUN.rayOuter} L 3.4 ${-SUN.rayInner} A 3.4 3.4 0 0 1 -3.4 ${-SUN.rayInner} Z`;
+/** A ray pointing straight up from the sun's centre: a uniform bar, round at both ends (as drawn in the kit). */
+const RAY_PATH = `M -3 ${-SUN.rayInner - 3} L -3 ${-SUN.rayOuter + 3} A 3 3 0 0 1 3 ${-SUN.rayOuter + 3} L 3 ${-SUN.rayInner - 3} A 3 3 0 0 1 -3 ${-SUN.rayInner - 3} Z`;
 
 /** The ray's tip position for angle θ (used to place labels). */
 export function rayTip(angle: number, extra = 0) {

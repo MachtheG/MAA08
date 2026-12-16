@@ -19,13 +19,13 @@ export function DawnArch({
   alt,
   priority = false,
   sizes = "(min-width: 1024px) 40vw, 90vw",
-  sun = true,
+  sun = false,
   className = "",
 }: {
   alt: string;
   priority?: boolean;
   sizes?: string;
-  /** Faint sun mark behind the head, at 9% opacity. */
+  /** Faint sun mark behind the head, at 9% opacity. Off by default: the kit's arch is plain dawn sky. */
   sun?: boolean;
   className?: string;
 }) {

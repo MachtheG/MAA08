@@ -12,7 +12,7 @@ import { educationSource, recordSources } from "@/content/candidate";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { PRESENTATION_MODE } from "@/lib/site";
 
-function SourceLink({ url, label, text }: { url: string; label: string; text: string }) {
+function SourceLink({ url, label, text, newTab }: { url: string; label: string; text: string; newTab: string }) {
   return (
     <a
       href={url}
@@ -22,7 +22,7 @@ function SourceLink({ url, label, text }: { url: string; label: string; text: st
     >
       {text}: {label}
       <span aria-hidden="true">↗</span>
-      <span className="sr-only">(opens in a new tab)</span>
+      <span className="sr-only">{newTab}</span>
     </a>
   );
 }
@@ -51,7 +51,7 @@ export function RecordContent() {
                 <Icon name="check" className="text-plum" />
                 <h3 className="mt-5 font-sans text-[1.1875rem] font-semibold leading-snug text-navy">{r.title}</h3>
                 <p className="mt-2 text-muted">{r.detail}</p>
-                {recordSources[i] && <SourceLink url={recordSources[i].url} label={recordSources[i].label} text={src} />}
+                {recordSources[i] && <SourceLink newTab={t.dawn.a11y.newTab} url={recordSources[i].url} label={recordSources[i].label} text={src} />}
               </li>
             ))}
           </ul>
@@ -66,7 +66,7 @@ export function RecordContent() {
           <Container>
             <SectionHead kicker={t.ui.record.kicker} title={t.ui.record.countyKicker} />
             <DraftNote className="mt-6 max-w-[60ch]">
-              To confirm — each figure below needs a public source before launch.
+              {t.dawn.recordCountyNote}
             </DraftNote>
             <ul className="mt-block grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {countyAchievements.map((r, i) => (
@@ -97,7 +97,7 @@ export function RecordContent() {
                 </li>
               ))}
             </ul>
-            <SourceLink url={educationSource.url} label={educationSource.label} text={src} />
+            <SourceLink newTab={t.dawn.a11y.newTab} url={educationSource.url} label={educationSource.label} text={src} />
           </div>
           <div data-reveal>
             <p className="kicker">{t.ui.record.languagesKicker}</p>

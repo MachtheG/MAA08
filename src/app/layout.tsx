@@ -6,6 +6,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SkipLink } from "@/components/SkipLink";
+import { LocalizedTitle } from "@/components/LocalizedTitle";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { fillCountdown } from "@/lib/election";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip">
         <LanguageProvider>
+          <LocalizedTitle />
           <SkipLink />
           <SiteHeader />
           <script dangerouslySetInnerHTML={{ __html: fillCountdown }} />

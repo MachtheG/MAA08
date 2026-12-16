@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { navRoutes } from "@/lib/nav";
-import { HASHTAG, PRESENTATION_MODE } from "@/lib/site";
+import { HASHTAG } from "@/lib/site";
 import { AffeyLockup } from "./brand/AffeyLockup";
 import { DawnRule } from "./brand/DawnRule";
 import { FlagBadge } from "./brand/FlagBadge";
@@ -50,13 +50,13 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-5">
             <AffeyLockup variant="full" kicker={d.lockup.kicker} subline={d.lockup.subline} />
-            <p className="mt-10 font-display text-[1.375rem] font-bold leading-tight text-navy sm:text-[1.625rem]">
+            <p className="mt-10 font-display text-[1.25rem] font-extrabold uppercase leading-tight text-navy sm:text-[1.5rem]">
               {d.slogan.lead} <span className="marker">{d.slogan.tail}</span>
             </p>
             <p className="mt-2 text-muted">{d.somaliLine}</p>
-            <p className="mt-6 flex items-center gap-3 font-semibold text-navy">
+            <p className="mt-6 flex items-center gap-3 font-display text-[1.25rem] font-black text-navy">
               {HASHTAG}
-              <FlagBadge />
+              <FlagBadge title={t.dawn.a11y.flag} />
             </p>
           </div>
 
@@ -98,7 +98,7 @@ export function SiteFooter() {
         <div className="mt-14 flex flex-col gap-4 border-t border-rule pt-8 text-small text-muted lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <p className="shrink-0">{f.copyright}</p>
           <p className="lg:max-w-[64ch] lg:text-right">
-            {f.credits}: Wajir town by Ahmed Abdi Muhumed, via{" "}
+            {f.credits}: {t.dawn.credit.town}, {t.dawn.credit.via}{" "}
             <a className="underline hover:text-navy" href="https://commons.wikimedia.org/wiki/File:SPROUTING_BUILDINGS_IN_WAJIR.jpg" rel="noopener noreferrer">
               Wikimedia Commons
             </a>
@@ -106,16 +106,9 @@ export function SiteFooter() {
             <a className="underline hover:text-navy" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">
               CC BY-SA 4.0
             </a>{" "}
-            (cropped).
+            {t.dawn.credit.cropped}.
           </p>
         </div>
-
-        {!PRESENTATION_MODE && (
-          <p role="note" className="mt-6 inline-flex items-center gap-2 rounded-pill bg-paper px-3.5 py-1.5 text-[0.75rem] font-medium text-muted ring-1 ring-rule">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-sunrise" />
-            {f.draftNotice}
-          </p>
-        )}
       </Container>
     </footer>
   );

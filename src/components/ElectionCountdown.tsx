@@ -61,7 +61,7 @@ function Figure({ part, value }: { part: "d" | "h" | "m"; value?: number }) {
   );
 }
 
-/** Days / Hrs / Min, in Unbounded tabular figures. */
+/** Days / Hrs / Min, in Instrument Sans tabular figures (Unbounded never runs below 18px). */
 export function Countdown({ className = "" }: { className?: string }) {
   const { t } = useLanguage();
   const r = useRemaining();
@@ -83,7 +83,7 @@ export function Countdown({ className = "" }: { className?: string }) {
       <dl aria-hidden="true" className="flex items-baseline gap-3 sm:gap-4">
         {units.map((u) => (
           <div key={u.part} className={`flex items-baseline gap-1 ${u.part === "m" ? "max-[419px]:hidden" : ""}`}>
-            <dd className="order-1 font-display text-[1rem] font-semibold leading-none text-navy sm:text-[1.0625rem]">
+            <dd className="order-1 font-sans text-[1.0625rem] font-bold leading-none text-navy sm:text-[1.125rem]">
               <Figure part={u.part} value={u.value} />
             </dd>
             <dt className="order-2 text-[0.75rem] font-medium text-muted">{u.label}</dt>

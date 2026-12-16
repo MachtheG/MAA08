@@ -32,7 +32,7 @@ export function VisionContent() {
                       href={`#${p.id}`}
                       className="flex min-h-11 items-center gap-3 rounded-pill bg-paper px-4 text-[0.9375rem] font-medium text-navy ring-1 ring-rule transition-colors hover:text-plum lg:rounded-none lg:bg-transparent lg:px-0 lg:ring-0"
                     >
-                      <span className="font-display text-[0.8125rem] font-bold text-plum tabular">{p.number}</span>
+                      <span className="text-[0.8125rem] font-bold text-plum tabular">{p.number}</span>
                       {p.title}
                     </a>
                   </li>

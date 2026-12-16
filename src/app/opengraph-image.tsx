@@ -6,7 +6,7 @@ export const alt = "AFFEY — For Governor · Wajir County · 2027. A New Dawn f
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const R = "M -3.4 -28 L -2.1 -44 A 2.1 2.1 0 0 1 2.1 -44 L 3.4 -28 A 3.4 3.4 0 0 1 -3.4 -28 Z";
+const R = "M -3 -31 L -3 -41 A 3 3 0 0 1 3 -41 L 3 -31 A 3 3 0 0 1 -3 -31 Z";
 const ANGLES = [162, 134, 106, 74, 46, 18];
 
 /**
@@ -45,8 +45,8 @@ export default async function OpengraphImage() {
               FOR GOVERNOR · WAJIR COUNTY · 2027
             </div>
             <div style={{ display: "flex", marginTop: 40, fontFamily: "Unbounded", fontWeight: 700, fontSize: 40, color: "#120b59" }}>
-              A New Dawn&nbsp;
-              <span style={{ backgroundImage: "linear-gradient(transparent 60%, #ffd27a 60%)" }}>for Wajir.</span>
+              A NEW DAWN&nbsp;
+              <span style={{ backgroundImage: "linear-gradient(transparent 60%, #ffd27a 60%)" }}>FOR WAJIR.</span>
             </div>
           </div>
           <div

@@ -47,14 +47,30 @@ in the code the same spot carries a `CONFIRM` comment.
 12. **"Wajir First, Always."** This now sits after the slogan "A New Dawn for
     Wajir." Please confirm you want to keep it as a secondary line.
     `src/content/candidate.ts`
-13. **Translations.** New Kiswahili lines are marked `CONFIRM translation`.
-    **All the Somali copy needs a native speaker's review**: much of the
-    existing Somali reads as machine translation. Two number errors were
-    fixed: "five constituencies, twenty wards" now reads six and thirty, and
-    "five priorities" now reads six. `src/i18n/dawn.ts`,
-    `src/i18n/dictionaries.ts`, `src/content/candidate.so.ts`
+13. **Translations.** The whole site now reads in Kiswahili and Somali
+    (menus, every section, forms, footer, 404, screen-reader labels and the
+    browser-tab titles). The Somali was rewritten in full: the earlier copy
+    mixed in Kiswahili words and had serious mistranslations (for example,
+    "the Somali refugee situation" had come out as "the situation of Somali
+    ignorance"). **A native Somali speaker should still review it before
+    launch.** The terms used are listed at the top of
+    `src/content/candidate.so.ts`. New Kiswahili lines are marked
+    `CONFIRM translation`. `src/i18n/dawn.ts`, `src/i18n/dictionaries.ts`,
+    `src/content/candidate.so.ts`
+14. **The slogan stays in English** in every language: "A NEW DAWN FOR
+    WAJIR." with the kit's line "Waaberi Cusub · Our Vision, Our Future", as
+    the brand kit sets them. Say if you want a Kiswahili or Somali version.
 
 ## Changed or removed (tell us if any should come back)
+
+- **Review notices were removed**: "Ward list to be confirmed by the
+  campaign." (each constituency card) and "Review draft — some content
+  awaits campaign confirmation." (footer).
+- **The "Today" milestone** now reads only "Candidate for Governor of Wajir
+  County". The "[TBC] Confirm declaration date, party, running mate and
+  platform" line and its "To confirm" badge are gone (in all three
+  languages). The "[DRAFT framing]" prefix on the Story's last chapter was
+  removed too.
 
 - **The home pull quote** (attributed to "Anonymous", but to Affey in Somali)
   was removed: it couldn't be attributed. Please send a real, sourced quote to

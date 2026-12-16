@@ -51,7 +51,7 @@ export function HomeHero() {
           </h1>
 
           <p
-            className="enter mt-7 font-display text-[clamp(1.75rem,1.3rem+1.9vw,3rem)] font-bold leading-[1.08] tracking-[-0.015em] text-navy"
+            className="enter mt-7 font-display text-[clamp(1.5rem,1.15rem+1.5vw,2.5rem)] font-extrabold uppercase leading-[1.08] tracking-[-0.01em] text-navy"
             style={enter(260)}
           >
             {d.slogan.lead} <span className="marker whitespace-nowrap">{d.slogan.tail}</span>

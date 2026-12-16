@@ -1,14 +1,8 @@
 import { type ReactNode } from "react";
-import { DawnRule } from "@/components/brand/DawnRule";
 
-/** A kicker label: a short dawn-rule segment, then the tracked plum label. */
+/** A kicker label: tracked, uppercase, plum — as in the brand kit ("THE MARK"). */
 export function Kicker({ children, className = "", as: As = "p" }: { children: ReactNode; className?: string; as?: "p" | "span" }) {
-  return (
-    <As className={`kicker flex items-center gap-3 ${className}`}>
-      <DawnRule variant="short" className="w-6" />
-      {children}
-    </As>
-  );
+  return <As className={`kicker block ${className}`}>{children}</As>;
 }
 
 /** Section opening: kicker, H2, optional intro and action. */

@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
-import { DraftNote, StatusBadge } from "@/components/ui/Status";
+import { StatusBadge } from "@/components/ui/Status";
 import { WajirMap } from "@/components/wards/WajirMap";
 import { RAY_ANGLES, RAY_PATH, SUN, rayTransform } from "@/components/brand/SunMark";
 import { useContent } from "@/content/useContent";
@@ -48,7 +48,7 @@ export function WardsContent() {
 
   return (
     <>
-      <PageHero kicker={d.kicker} title={d.title} intro={d.intro} image={{ src: wajirImages.rooftops.src, alt: wajirImages.rooftops.alt }} />
+      <PageHero kicker={d.kicker} title={d.title} intro={d.intro} image={{ src: wajirImages.rooftops.src, alt: t.dawn.wardsHeroAlt }} />
 
       <section id="find" aria-labelledby="find-title" className="scroll-mt-32 bg-mist py-section">
         <Container className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
@@ -129,10 +129,6 @@ export function WardsContent() {
 
                   <p className="mt-6 text-small font-semibold text-ink">{d.priorities}</p>
                   <p className="mt-1 text-muted">{localFocus(c.note)}</p>
-
-                  <DraftNote className="mt-6 !bg-paper">
-                    {d.wardsPending}
-                  </DraftNote>
                 </li>
               );
             })}

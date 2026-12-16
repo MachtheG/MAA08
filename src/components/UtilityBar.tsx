@@ -26,7 +26,7 @@ export function UtilityBar() {
         <div className="flex shrink-0 items-center gap-4">
           <p className="hidden items-center gap-2 text-[0.8125rem] font-semibold text-navy md:flex">
             {HASHTAG}
-            <FlagBadge />
+            <FlagBadge title={t.dawn.a11y.flag} />
           </p>
           <LanguageToggle />
         </div>

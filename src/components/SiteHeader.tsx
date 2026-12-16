@@ -56,7 +56,7 @@ export function SiteHeader() {
             <span className="sr-only"> — {t.nav.home}</span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden xl:block">
+          <nav aria-label={t.dawn.a11y.primaryNav} className="hidden xl:block">
             <ul className="flex items-center gap-1">
               {links.filter((link) => link.href !== "/get-involved").map((link) => (
                 <li key={link.href}>
@@ -120,7 +120,7 @@ export function SiteHeader() {
             </button>
           </div>
 
-          <nav aria-label="Mobile" className="mt-6 flex-1">
+          <nav aria-label={t.dawn.a11y.mobileNav} className="mt-6 flex-1">
             <ul>
               {[{ href: "/", label: t.nav.home, active: pathname === "/" }, ...links].map((link) => (
                 <li key={link.href} className="border-b border-rule">
