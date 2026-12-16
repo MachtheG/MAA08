@@ -3,61 +3,31 @@
 import { type ReactNode } from "react";
 import type { Status } from "@/content/candidate";
 import { useLanguage } from "@/i18n/LanguageProvider";
-
-/* Ink per status. Every pairing is ≥5:1 on every sand tone. */
-const ink = {
-  verified: "text-flag-green-dark",
-  draft: "text-ochre-700",
-  tbc: "text-flag-red",
-} as const;
-
-/* On the deep-green cover the same marks print in sand and ochre. */
-const inkOnCover = {
-  verified: "text-sand-50",
-  draft: "text-ochre-300",
-  tbc: "border-flag-red bg-flag-red text-sand-50",
-} as const;
+import { PRESENTATION_MODE } from "@/lib/site";
 
 /**
- * A small ruled ink mark, like an official's annotation in the margin of a
- * passport page. Replaces the old pill chip; the wording is unchanged.
+ * A small, quiet pill marking draft or unconfirmed content. Verified items
+ * carry no mark at all. In presentation mode nothing here renders.
  */
-export function StatusBadge({
-  status,
-  onCover = false,
-  className = "",
-}: {
-  status: Status;
-  onCover?: boolean;
-  className?: string;
-}) {
+export function StatusBadge({ status, className = "" }: { status: Status; className?: string }) {
   const { t } = useLanguage();
+  if (PRESENTATION_MODE || status === "verified") return null;
   return (
     <span
-      className={`inline-flex items-center rounded-[2px] border-[1.5px] border-current px-2 py-0.5 text-[0.8125rem] font-bold leading-tight ${onCover ? inkOnCover[status] : ink[status]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-pill bg-mist px-2.5 py-1 text-[0.75rem] font-semibold leading-none text-plum ${className}`}
     >
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-sunrise" />
       {t.ui.status[status]}
     </span>
   );
 }
 
-/** Frames unverified or draft content honestly, as an inset on the page. */
-export function DraftNote({
-  status = "draft",
-  title,
-  children,
-}: {
-  status?: Status;
-  title?: string;
-  children: ReactNode;
-}) {
+/** A builder's note to the campaign (not copy). Hidden in presentation mode. */
+export function DraftNote({ children, className = "" }: { children: ReactNode; className?: string }) {
+  if (PRESENTATION_MODE) return null;
   return (
-    <div role="note" className="flex flex-col items-start gap-2 bg-page-deep px-4 py-4 text-small text-ink-700 sm:flex-row sm:gap-3">
-      <StatusBadge status={status} className="shrink-0" />
-      <div>
-        {title && <p className="font-bold text-ink-800">{title}</p>}
-        <div className={title ? "mt-0.5" : ""}>{children}</div>
-      </div>
-    </div>
+    <p role="note" className={`rounded-[var(--radius-input)] bg-mist px-4 py-3 text-small text-muted ${className}`}>
+      {children}
+    </p>
   );
 }

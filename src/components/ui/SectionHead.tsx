@@ -1,58 +1,49 @@
 import { type ReactNode } from "react";
+import { DawnRule } from "@/components/brand/DawnRule";
 
-/**
- * Section opening on a passport page. The section's label sits in the page's
- * margin column at reading size (never a small tracked eyebrow), the heading
- * takes the main column. On phones the margin column stacks above.
- */
+/** A kicker label: a short dawn-rule segment, then the tracked plum label. */
+export function Kicker({ children, className = "", as: As = "p" }: { children: ReactNode; className?: string; as?: "p" | "span" }) {
+  return (
+    <As className={`kicker flex items-center gap-3 ${className}`}>
+      <DawnRule variant="short" className="w-6" />
+      {children}
+    </As>
+  );
+}
+
+/** Section opening: kicker, H2, optional intro and action. */
 export function SectionHead({
-  label,
+  kicker,
   title,
   intro,
-  aside,
-  onCover = false,
+  action,
   id,
+  align = "left",
   className = "",
 }: {
-  label?: ReactNode;
+  kicker?: ReactNode;
   title: ReactNode;
   intro?: ReactNode;
-  /** Something that belongs beside the heading: a status mark, an action. */
-  aside?: ReactNode;
-  onCover?: boolean;
+  /** Something that belongs beside the heading on desktop, e.g. "See all →". */
+  action?: ReactNode;
   id?: string;
+  align?: "left" | "center";
   className?: string;
 }) {
+  const center = align === "center";
   return (
     <header
       data-reveal
-      className={`grid gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-y-3 ${className}`}
+      className={`flex flex-col gap-6 ${action ? "md:flex-row md:items-end md:justify-between" : ""} ${center ? "items-center text-center" : ""} ${className}`}
     >
-      {/* The label lives in the desktop margin column only; on phones it would
-          sit directly above the heading as an eyebrow, so it is not shown. */}
-      {label ? (
-        <p className={`hidden font-display text-lead lg:block lg:pt-3 ${onCover ? "text-figure-on-cover" : "text-figure"}`}>
-          {label}
-        </p>
-      ) : (
-        <span aria-hidden="true" className="hidden lg:block" />
-      )}
-      <div>
-        <h2
-          id={id}
-          className={`max-w-[34ch] text-heading ${onCover ? "text-sand-50" : "text-ink-900"}`}
-        >
+      <div className={center ? "flex flex-col items-center" : ""}>
+        {kicker && <Kicker>{kicker}</Kicker>}
+        <h2 id={id} className={`max-w-[22ch] text-h2 ${kicker ? "mt-5" : ""}`}>
           {title}
         </h2>
-        {intro && (
-          <p
-            className={`mt-5 max-w-measure text-lead ${onCover ? "text-sand-100" : "text-text-muted"}`}
-          >
-            {intro}
-          </p>
-        )}
-        {aside && <div className="mt-5 flex flex-wrap items-center gap-3">{aside}</div>}
+        {intro && <p className="mt-5 max-w-[60ch] text-lead text-muted">{intro}</p>}
       </div>
+      {action && <div className="shrink-0">{action}</div>}
     </header>
   );
 }

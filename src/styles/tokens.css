@@ -1,99 +1,113 @@
 /* =============================================================
-   AFFEY — design tokens. The single source of truth.
+   AFFEY 2027 — "A New Dawn" design tokens. The single source of truth.
 
-   Direction: "The Envoy's Passport" — a deep-green cover board holding sand
-   passport pages, ink type, and the record stamped in red and green ink.
+   Every value below comes from the client's brand kit
+   ("Brand identity — A New Dawn"). Components reference the semantic
+   names only (bg-paper, text-navy, …), never a raw hex value.
 
-   COLOUR LOCK: the hues below are the campaign's locked palette. Only tints,
-   shades and alpha variants of them may be added; never a new hue. The one
-   derived shade so far is ochre-700 (ochre-600 mixed 30% toward ink-900),
-   added because no locked ochre passes AA for small text on sand.
-   Component code must reference these tokens, never a raw colour value.
+   Surfaces are white (--paper) and soft grey (--mist) only. Colour lives
+   in type, buttons, small accents, the sun mark and the dawn gradient
+   behind portraits. Contrast ratios for every pair: see CLAUDE.md.
    ============================================================= */
 
+:root {
+  /* Surfaces */
+  --paper: #ffffff; /* main page background                      */
+  --mist: #f3f3f3; /* alternate sections, cards on white, inputs  */
+  --mist-2: #f2f2f2; /* hover state for mist surfaces only          */
+  --rule: #e7e6ec; /* hairline borders and dividers (decorative)  */
+  /* Form-field edge. Neutral, derived from Night Ink; 3.4:1 on white
+     and 3.1:1 on mist, so a field's boundary meets WCAG 1.4.11. */
+  --field: #8a889f;
+
+  /* Brand palette — "Night to First Light" */
+  --ink: #0a0830; /* Night Ink: body text, darkest headings      */
+  --navy: #120b59; /* Affey Navy: headings, wordmark, primary btn  */
+  --plum: #7a3f6e; /* Dusk Plum: kickers, small accents, hovers    */
+  --sunrise: #e0823a; /* Sunrise Orange: Donate fill, gradient, rule  */
+  --first-light: #ffd27a; /* First Light: sun mark, highlights. Never text */
+  --gold: #d4a537; /* Wajir Gold: thin accents, icons. Never text  */
+  --muted: #55536e; /* secondary text: 7.4:1 on paper, 6.6:1 on mist */
+
+  /* The only gradient on the site: the dawn sky behind portraits. */
+  --dawn: linear-gradient(180deg, #120b59 0%, #2a1a6b 35%, #7a3f6e 68%, #e0823a 100%);
+
+  /* Shadows: soft and neutral, never coloured. */
+  --shadow-sm: 0 1px 2px rgb(10 8 48 / 0.04);
+  --shadow-md: 0 1px 2px rgb(10 8 48 / 0.04), 0 12px 32px -12px rgb(10 8 48 / 0.1);
+  --shadow-lg: 0 1px 2px rgb(10 8 48 / 0.05), 0 24px 48px -20px rgb(10 8 48 / 0.16);
+}
+
+@theme inline {
+  /* Tailwind's default palette is switched off: only brand colours exist. */
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-mist-2: var(--mist-2);
+  --color-rule: var(--rule);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-plum: var(--plum);
+  --color-sunrise: var(--sunrise);
+  --color-first-light: var(--first-light);
+  --color-gold: var(--gold);
+  --color-muted: var(--muted);
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --shadow-*: initial;
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Type: Unbounded for display, Instrument Sans for everything else. */
+  --font-*: initial;
+  --font-display: var(--font-unbounded), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, "Segoe UI", sans-serif;
+}
+
 @theme {
-  /* --- Locked palette -------------------------------------------------- */
-  --color-sand-50: #f8f4ec;
-  --color-sand-100: #f1ebdf;
-  --color-sand-200: #e6dcc9;
-  --color-sand-300: #d6c7a8;
-  --color-sand-400: #c2ad87;
-
-  --color-ink-900: #16130f;
-  --color-ink-800: #221d17;
-  --color-ink-700: #362f26;
-  --color-ink-600: #4f463a;
-  --color-ink-500: #6b6153;
-  --color-ink-400: #8c8272;
-  --color-ink-300: #aba08d;
-
-  --color-flag-green: #0d6a4c;
-  --color-flag-green-dark: #084a34;
-  --color-flag-green-deep: #063c2b;
-  --color-flag-red: #a52a1e;
-  --color-flag-black: #14110d;
-
-  --color-ochre-300: #e6c583;
-  --color-ochre-400: #d9a94f;
-  --color-ochre-500: #c68a2a;
-  --color-ochre-600: #a56d1c;
-  /* Derived shade (see header). 6.3:1 on sand-50, 5.1:1 on sand-200. */
-  --color-ochre-700: #7a5218;
-
-  /* Alpha variants of ink, for rules that must read on any sand tone. */
-  --color-line: rgb(22 19 15 / 0.14);
-  --color-line-strong: rgb(22 19 15 / 0.28);
-
-  /* --- Roles (what the components use) -------------------------------- */
-  --color-cover: var(--color-flag-green-deep); /* passport cover board   */
-  --color-page: var(--color-sand-50); /* a passport page              */
-  --color-page-alt: var(--color-sand-100); /* the facing page         */
-  --color-page-deep: var(--color-sand-200); /* tab, well, inset       */
-  --color-text: var(--color-ink-900);
-  --color-text-muted: var(--color-ink-600); /* ≥7.7:1 on every sand   */
-  --color-action: var(--color-flag-red); /* Donate, and nothing else    */
-  --color-stamp-red: var(--color-flag-red);
-  --color-stamp-green: var(--color-flag-green);
-  --color-figure: var(--color-ochre-700); /* dates & figures on sand    */
-  --color-figure-on-cover: var(--color-ochre-300); /* … on the cover    */
-  --color-focus: var(--color-flag-green);
-  --color-focus-on-cover: var(--color-ochre-300);
-
-  /* --- Type ------------------------------------------------------------ */
-  --font-display: var(--font-prata), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
-
-  /* Five sizes do all the visible work. Fluid between 360px and 1440px. */
-  --text-display: clamp(2.5rem, 1.6rem + 4vw, 6rem); /* the name, titles */
-  --text-display--line-height: 0.98;
+  /* Fluid type scale, 375px → 1440px. Unbounded never goes below 18px. */
+  --text-display: clamp(4rem, 2.02rem + 8.45vw, 9.5rem); /* 64 → 152 */
+  --text-display--line-height: 0.92;
   --text-display--letter-spacing: -0.02em;
-  --text-heading: clamp(1.875rem, 1.4rem + 2.1vw, 3.25rem); /* sections */
-  --text-heading--line-height: 1.06;
-  --text-heading--letter-spacing: -0.015em;
-  --text-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem); /* titles, intros */
-  --text-lead--line-height: 1.42;
-  --text-body: 1.0625rem; /* 17px — readable outdoors on a small phone */
-  --text-body--line-height: 1.62;
-  --text-small: 0.875rem; /* captions, labels; the floor is 13px */
+  /* 34px floor so long words ("Constituencies") fit a 375px screen. */
+  --text-h1: clamp(2.125rem, 1.2rem + 3.9vw, 5rem); /* 34 → 80 */
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(2rem, 1.56rem + 1.88vw, 3.25rem); /* 32 → 52 */
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.375rem, 1.24rem + 0.56vw, 1.75rem); /* 22 → 28 */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem); /* 18 → 20 */
+  --text-lead--line-height: 1.55;
+  --text-body: clamp(1.0625rem, 1.04rem + 0.09vw, 1.125rem); /* 17 → 18 */
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem; /* 14 */
   --text-small--line-height: 1.5;
+  --text-kicker: 0.8125rem; /* 13 */
+  --text-kicker--line-height: 1.3;
+  --text-kicker--letter-spacing: 0.18em;
 
-  /* --- Space & frame --------------------------------------------------- */
-  --spacing-gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem); /* outer margin   */
-  --spacing-section: clamp(4.5rem, 2.9rem + 7vw, 10rem); /* between sections */
-  --spacing-block: clamp(2rem, 1.5rem + 2.2vw, 3.5rem); /* inside a section */
-  --container-page: 78rem; /* 1248px text frame                          */
-  --container-measure: 40rem; /* ≈68 characters of body text            */
+  /* Space: 8px base. Sections 64–88px on phones, 96–144px on desktop. */
+  --spacing-section: clamp(4.5rem, 2.8rem + 7.2vw, 9rem);
+  --spacing-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+  --container-page: 80rem; /* 1280px */
+  --container-measure: 68ch;
 
-  /* --- Corners: book page, rubber stamp, control ------------------------- */
-  --radius-page: clamp(0.625rem, 0.4rem + 1vw, 1rem);
-  --radius-stamp: 0.625rem;
-  --radius-control: 0.25rem;
+  /* Shape */
+  --radius-card: 1.5rem; /* 24px */
+  --radius-media: 1.75rem; /* 28px */
+  --radius-input: 0.875rem; /* 14px */
+  --radius-pill: 9999px;
 
-  /* --- Motion: calm, deliberate, never bouncy --------------------------- */
+  /* Motion: calm and premium, never bouncy. */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-quick: 160ms;
-  --duration-base: 420ms;
-  --duration-slow: 640ms;
+  --duration-base: 450ms;
 }

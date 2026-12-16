@@ -2,59 +2,50 @@
 @import "../styles/tokens.css";
 
 /* =============================================================
-   Base layer for "The Envoy's Passport". Tokens live in
-   src/styles/tokens.css; nothing here introduces a colour.
+   Base layer for "A New Dawn". Tokens live in src/styles/tokens.css;
+   nothing here introduces a colour that is not a brand token.
    ============================================================= */
-
-/* Arial resized to Atkinson Hyperlegible Next's measured advance width
-   (99.0%), ascent (98%) and descent (32%), so text keeps its line breaks
-   and height when the web font swaps in. Measured in Chrome, Nov 2026. */
-@font-face {
-  font-family: "Atkinson Fallback";
-  src: local("Arial"), local("Liberation Sans"), local("Roboto");
-  size-adjust: 99%;
-  ascent-override: 99%;
-  descent-override: 32.3%;
-  line-gap-override: 0%;
-}
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Anchor jumps clear the sticky header (bar + nav). */
-    scroll-padding-top: 6.5rem;
+    /* Anchor jumps clear the sticky utility bar + header. */
+    scroll-padding-top: 7.5rem;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    background: var(--color-cover);
-    scrollbar-color: var(--color-ink-500) var(--color-page-alt);
+    background: var(--paper);
+    scrollbar-color: var(--field) var(--mist);
+    scrollbar-width: thin;
   }
 
   body {
-    background: var(--color-page);
-    color: var(--color-text);
+    background: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    caret-color: var(--color-flag-green);
+    caret-color: var(--navy);
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
+    color: var(--navy);
     text-wrap: balance;
   }
 
   p,
   li,
-  blockquote {
+  blockquote,
+  figcaption {
     text-wrap: pretty;
   }
 
-  /* Dates, counts and money line up in columns. */
   time,
   .tabular {
     font-variant-numeric: tabular-nums lining-nums;
@@ -65,31 +56,52 @@
     text-decoration-thickness: 1.5px;
   }
 
-  :focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 3px;
-    border-radius: var(--radius-control);
+  a,
+  button,
+  label,
+  summary,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
   }
-  [data-surface="cover"] :focus-visible {
-    outline-color: var(--color-focus-on-cover);
+
+  /* Focus: 2px navy with a 2px white offset, on every control. */
+  :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--paper);
   }
 
   ::selection {
-    background: var(--color-ochre-300);
-    color: var(--color-ink-900);
+    background: var(--first-light);
+    color: var(--ink);
   }
 
   ::placeholder {
-    color: var(--color-ink-500);
+    color: var(--muted);
     opacity: 1;
   }
 
-  /* Inputs inherit the type, not the UA's. */
   input,
   select,
   textarea,
   button {
     font: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--mist);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--field);
+    border: 3px solid var(--mist);
+    border-radius: 9999px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -101,85 +113,91 @@
 
 /* ---------- Utilities ---------- */
 
-/* Guilloché ruling for passport pages: fine engraved waves, one tone step
-   from the page so it reads as paper, never as decoration. */
-@utility ruling {
-  background-image: url("/textures/guilloche.svg");
-  background-size: 560px auto;
-  background-repeat: repeat;
-}
-
-/* Rubber-stamp ink: an uneven-density grain mask, so a stamp reads as an
-   impression pressed onto the paper rather than a clean outlined box. */
-@utility ink {
-  -webkit-mask-image: url("/textures/ink-grain.png");
-  mask-image: url("/textures/ink-grain.png");
-  -webkit-mask-size: 64px 64px;
-  mask-size: 64px 64px;
-  mask-mode: alpha;
-}
-
-/* A link whose underline re-draws from the left on hover and focus.
-   The resting state is a full underline; only transform animates. */
-@utility link-draw {
-  position: relative;
-  text-decoration: none;
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -0.12em;
-    height: 1.5px;
-    background: currentColor;
-    transform-origin: left center;
-    transition: transform var(--duration-base) var(--ease-out-quart);
+/* Page margin: 24px on phones, 40px from md up, widened for notches. */
+@utility px-safe {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  @media (width >= 48rem) {
+    padding-left: max(2.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2.5rem, env(safe-area-inset-right, 0px));
   }
-  @media (hover: hover) and (pointer: fine) {
-    &:hover::after {
-      animation: underline-draw var(--duration-base) var(--ease-out-quart);
+}
+
+/* Kicker label: Instrument Sans 13px, 600, uppercase, tracked, in plum. */
+@utility kicker {
+  font-family: var(--font-sans);
+  font-size: var(--text-kicker);
+  line-height: var(--text-kicker--line-height);
+  letter-spacing: var(--text-kicker--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+
+/* The dawn sky. Used only inside the portrait arch (and its icon tile). */
+@utility bg-dawn {
+  background-image: var(--dawn);
+}
+
+/* First Light marker under the lower 40% of a phrase ("for Wajir."). */
+@utility marker {
+  background-image: linear-gradient(transparent 60%, var(--first-light) 60%);
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.06em;
+}
+
+/* Hover lifts: 1px for buttons, 2px for cards. Transform only. */
+@utility lift-1 {
+  transition:
+    transform var(--duration-quick) var(--ease-out-quart),
+    box-shadow var(--duration-quick) var(--ease-out-quart),
+    background-color var(--duration-quick) var(--ease-out-quart),
+    color var(--duration-quick) var(--ease-out-quart),
+    border-color var(--duration-quick) var(--ease-out-quart);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+@utility lift-2 {
+  transition:
+    transform 240ms var(--ease-out-quart),
+    box-shadow 240ms var(--ease-out-quart);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
   }
 }
-@keyframes underline-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
 
-/* =============================================================
-   Reveal system.
+/* ---------- Motion ----------
+   Motion is opt-in: the inline script in layout.tsx sets data-motion on
+   <html> only when JavaScript runs and reduced motion is not requested.
+   Without it, everything simply renders in its final state. */
 
-   Content is ALWAYS visible by default. An inline script in <head> adds
-   `html[data-motion]` only when JavaScript runs and the visitor has not asked for
-   reduced motion; only then do elements wait to be revealed. If the page's
-   JavaScript then fails to hydrate, a delayed CSS animation reveals
-   everything anyway, so no visitor can ever be left with a blank section.
-   ============================================================= */
-
+/* Section reveals: 12px fade-up, once, 450ms ease-out. */
 html[data-motion] [data-reveal]:not([data-revealed]) {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translateY(12px);
 }
-/* `reveal-ready` is set by the observer once it is running; until then a
-   timer stands by to show everything if hydration never arrives. */
-html[data-motion]:not([data-reveal-ready]) [data-reveal]:not([data-revealed]) {
-  animation: reveal-failsafe 0ms linear 3.5s forwards;
-}
-html[data-motion]:not([data-reveal-ready]) [data-stamp]:not([data-revealed]) {
-  animation: reveal-failsafe-stamp 0ms linear 3.5s forwards;
-}
-
 [data-reveal] {
   transition:
-    opacity var(--duration-slow) var(--ease-out-quart),
-    transform var(--duration-slow) var(--ease-out-quart);
+    opacity var(--duration-base) var(--ease-out-quart),
+    transform var(--duration-base) var(--ease-out-quart);
   transition-delay: var(--reveal-delay, 0ms);
 }
-
+/* Failsafe: if the observer never runs, content still appears. */
+html[data-motion]:not([data-reveal-ready]) [data-reveal]:not([data-revealed]) {
+  animation: reveal-failsafe 0s 2.5s forwards;
+}
 @keyframes reveal-failsafe {
   to {
     opacity: 1;
@@ -187,112 +205,79 @@ html[data-motion]:not([data-reveal-ready]) [data-stamp]:not([data-revealed]) {
   }
 }
 
-/* A stamp lands: a touch larger, then pressed flat onto the page. */
-html[data-motion] [data-stamp]:not([data-revealed]) {
-  opacity: 0;
-  transform: rotate(var(--stamp-tilt, -4deg)) scale(1.08);
+/* Signature moment: the sun rises (8–12px up + fade), then the six rays
+   draw in at 60ms intervals. Under 900ms in total. */
+html[data-motion] .sun-rise .sun-disc {
+  animation: sun-up 520ms var(--ease-out-expo) both;
 }
-[data-stamp] {
-  transform: rotate(var(--stamp-tilt, -4deg));
-  transition:
-    opacity 240ms var(--ease-out-quart),
-    transform 520ms var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0ms);
+html[data-motion] .sun-rise .sun-ray {
+  animation: ray-in 300ms var(--ease-out-quart) both;
+  animation-delay: calc(360ms + var(--ray-i, 0) * 60ms);
 }
-@keyframes reveal-failsafe-stamp {
-  to {
-    opacity: 1;
-    transform: rotate(var(--stamp-tilt, -4deg));
-  }
-}
-
-/* Hero headline: each line rises out of its own mask. */
-.mask-line {
-  display: block;
-  overflow: hidden;
-  /* room for descenders inside the mask */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.mask-line > span {
-  display: block;
-}
-html[data-motion] .mask-line > span {
-  animation: line-rise var(--duration-slow) var(--ease-out-expo) both;
-  animation-delay: var(--line-delay, 0ms);
-}
-@keyframes line-rise {
+@keyframes sun-up {
   from {
-    transform: translate3d(0, 105%, 0);
+    opacity: 0;
+    transform: translateY(10px);
   }
-  to {
-    transform: none;
+}
+@keyframes ray-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
   }
+}
+.sun-ray {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
 
-/* First-viewport entrances. These never wait for JavaScript (unlike the
-   scroll reveals): they run from CSS the moment the page paints, so the
-   largest content on a slow phone is visible as early as possible. */
+/* Hero text entrance: same 12px fade-up, staggered by --enter-delay. */
 html[data-motion] .enter {
-  animation: enter-rise var(--duration-slow) var(--ease-out-quart) both;
-  animation-delay: var(--enter-delay, 0ms);
-}
-html[data-motion] .enter-stamp {
-  animation: stamp-press 520ms var(--ease-out-expo) both;
+  animation: enter-rise 500ms var(--ease-out-quart) both;
   animation-delay: var(--enter-delay, 0ms);
 }
 @keyframes enter-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translateY(12px);
   }
 }
-@keyframes stamp-press {
+
+/* Countdown digits: a gentle fade when a value changes (keyed remount). */
+html[data-motion] .tick {
+  animation: tick-in 380ms var(--ease-out-quart);
+}
+@keyframes tick-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(-0.18em);
+  }
+}
+
+/* Mobile menu sheet */
+.menu-sheet[open] {
+  animation: sheet-in 260ms var(--ease-out-quart);
+}
+@keyframes sheet-in {
   from {
     opacity: 0;
-    transform: rotate(var(--stamp-tilt, -4deg)) scale(1.08);
-  }
-  to {
-    transform: rotate(var(--stamp-tilt, -4deg));
+    transform: translateY(-8px);
   }
 }
-.enter-stamp {
-  transform: rotate(var(--stamp-tilt, -4deg));
+.menu-sheet::backdrop {
+  background: rgb(10 8 48 / 0.2);
 }
 
-/* Hero portrait settles into its frame. */
-html[data-motion] .settle {
-  animation: settle 1400ms var(--ease-out-quart) both;
-}
-@keyframes settle {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: none;
-  }
-}
-
-/* Full-bleed land photographs settle once as their band is revealed. */
-html[data-motion] .land-photo {
-  transform: scale(1.06);
-  transition: transform 2200ms var(--ease-out-quart);
-}
-html[data-motion] [data-revealed] .land-photo {
-  transform: none;
-}
-
-/* Route changes: the page body cross-fades with a small lift; the header,
-   outside the transition, stays put. */
+/* Page changes: a short cross-fade through the View Transitions API. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0s;
+  animation: none;
 }
-::view-transition-old(.page-turn) {
-  animation: 220ms var(--ease-out-quart) both vt-out;
+::view-transition-old(.page-fade) {
+  animation: vt-out 160ms ease-in both;
 }
-::view-transition-new(.page-turn) {
-  animation: 380ms var(--ease-out-quart) 60ms both vt-in;
+::view-transition-new(.page-fade) {
+  animation: vt-in 260ms var(--ease-out-quart) both;
 }
 @keyframes vt-out {
   to {
@@ -302,60 +287,22 @@ html[data-motion] [data-revealed] .land-photo {
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
   }
 }
 
-/* Mobile menu sheet: rises in, its links follow one by one. */
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-.menu-sheet[open] {
-  animation: sheet-in var(--duration-base) var(--ease-out-expo);
-}
-.menu-sheet[open] .menu-list > li {
-  animation: line-rise-soft var(--duration-slow) var(--ease-out-expo) both;
-  animation-delay: calc(80ms + var(--i, 0) * 45ms);
-}
-@keyframes sheet-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-}
-@keyframes line-rise-soft {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-}
-
+/* Reduced motion: only instant state changes remain. */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-  .menu-sheet[open],
-  .menu-sheet[open] .menu-list > li {
-    animation: none;
-  }
-  html[data-motion] [data-reveal]:not([data-revealed]),
-  html[data-motion] [data-stamp]:not([data-revealed]) {
-    opacity: 1;
-    transform: none;
-  }
-  .mask-line > span,
-  .settle,
-  .enter,
-  .enter-stamp {
-    animation: none !important;
-  }
-  html[data-motion] .land-photo {
-    transform: none;
-    transition: none;
-  }
-  [data-stamp] {
-    transform: rotate(var(--stamp-tilt, -4deg));
   }
 }

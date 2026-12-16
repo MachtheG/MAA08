@@ -2,11 +2,10 @@ import { type ElementType, type ReactNode } from "react";
 
 const widths = {
   default: "max-w-page",
-  wide: "max-w-page",
   prose: "max-w-measure",
 } as const;
 
-/** The page frame: one pair of equal outer margins at every width. */
+/** The page frame: 1280px max, 24px side padding on phones, 40px from md. */
 export function Container({
   children,
   as: As = "div",
@@ -18,9 +17,5 @@ export function Container({
   width?: keyof typeof widths;
   className?: string;
 }) {
-  return (
-    <As className={`mx-auto w-full px-gutter ${widths[width]} ${className}`}>
-      {children}
-    </As>
-  );
+  return <As className={`mx-auto w-full px-safe ${widths[width]} ${className}`}>{children}</As>;
 }

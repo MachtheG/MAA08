@@ -2,70 +2,76 @@ import Link from "next/link";
 import { type ReactNode } from "react";
 
 /**
- * Buttons are square-cornered blocks, decided once for the whole site.
- * - primary: flag red. Reserved for Donate and the one action that funds the campaign.
- * - secondary: ink outline on a page, sand outline on the cover.
- * - quiet: an underlined text action.
- * Press feedback is a 2% scale (transform only); hover is a tone step.
+ * Buttons are pills. Decided once for the whole site:
+ * - donate:   Sunrise fill, Night Ink text (6.8:1). Donate only.
+ * - primary:  Affey Navy fill, white text (17.2:1).
+ * - outline:  navy outline on white.
+ * - link:     navy text with an arrow →  (tertiary).
  */
-type Variant = "primary" | "secondary" | "quiet";
+export type ButtonVariant = "donate" | "primary" | "outline" | "link";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-control font-sans font-bold leading-tight transition-[background-color,color,border-color,transform] duration-(--duration-quick) ease-(--ease-out-quart) active:scale-[0.98] motion-reduce:active:scale-100";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-pill font-sans font-semibold leading-tight whitespace-nowrap";
 
-const variants = (onCover: boolean): Record<Variant, string> => ({
-  primary:
-    "bg-flag-red text-sand-50 hover:bg-[color-mix(in_oklab,var(--color-flag-red)_84%,var(--color-ink-900))]",
-  secondary: onCover
-    ? "border-2 border-sand-50/80 text-sand-50 hover:border-sand-50 hover:bg-sand-50/10"
-    : "border-2 border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-sand-50",
-  quiet: onCover
-    ? "min-h-11 px-0 text-sand-50 underline decoration-ochre-300 decoration-2 underline-offset-[0.3em] hover:decoration-sand-50"
-    : "min-h-11 px-0 text-flag-green-dark underline decoration-2 underline-offset-[0.3em] hover:text-ink-900",
-});
-
-const sizes: Record<Size, string> = {
-  md: "px-5 py-3 text-base",
-  lg: "px-7 py-4 text-[1.0625rem]",
+export const buttonVariants: Record<ButtonVariant, string> = {
+  donate: "lift-1 bg-sunrise text-ink hover:bg-[color-mix(in_oklab,var(--sunrise)_90%,var(--first-light))]",
+  primary: "lift-1 bg-navy text-white hover:bg-[color-mix(in_oklab,var(--navy)_88%,var(--plum))]",
+  outline: "lift-1 border-[1.5px] border-navy bg-paper text-navy hover:bg-mist",
+  link: "min-h-11 px-0 text-navy underline-offset-[0.3em] hover:text-plum hover:underline transition-colors",
 };
+
+export const buttonSizes: Record<Size, string> = {
+  md: "min-h-12 px-6 text-[1rem]",
+  lg: "min-h-14 px-8 text-[1.0625rem]",
+};
+
+export function buttonClass(variant: ButtonVariant = "primary", size: Size = "md", className = "") {
+  return `${base} ${buttonVariants[variant]} ${variant === "link" ? "" : buttonSizes[size]} ${className}`;
+}
 
 export function Button({
   href,
   children,
   variant = "primary",
   size = "md",
-  onCover = false,
   className = "",
   external = false,
+  arrow,
 }: {
   href: string;
   children: ReactNode;
-  variant?: Variant;
+  variant?: ButtonVariant;
   size?: Size;
-  /** Set on the deep-green cover so outlines and focus switch to sand. */
-  onCover?: boolean;
   className?: string;
   external?: boolean;
+  /** Show the arrow. Defaults on for outline and link. */
+  arrow?: boolean;
 }) {
-  const cls = `${base} ${variants(onCover)[variant]} ${variant === "quiet" ? "" : sizes[size]} ${className}`;
+  const cls = buttonClass(variant, size, className);
+  const showArrow = arrow ?? (variant === "link" || variant === "outline");
+  const content = (
+    <>
+      {children}
+      {showArrow && <Arrow />}
+    </>
+  );
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-        {children}
+        {content}
       </a>
     );
   }
   return (
     <Link href={href} className={cls}>
-      {children}
-      {variant !== "quiet" && <Arrow />}
+      {content}
     </Link>
   );
 }
 
 /** Drawn arrow that steps forward on hover (transform only). */
-function Arrow() {
+export function Arrow({ className = "" }: { className?: string }) {
   return (
     <svg
       width="18"
@@ -73,9 +79,9 @@ function Arrow() {
       viewBox="0 0 18 18"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 transition-transform duration-(--duration-base) ease-(--ease-out-quart) group-hover/btn:translate-x-0.5 motion-reduce:transition-none"
+      className={`shrink-0 transition-transform duration-(--duration-quick) ease-(--ease-out-quart) group-hover/btn:translate-x-0.5 group-hover:translate-x-0.5 ${className}`}
     >
-      <path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+      <path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
