@@ -209,7 +209,7 @@ const countyAchievements: SiteContent["countyAchievements"] = [
 
 const constituencies: SiteContent["constituencies"] = [
   { id: "wajir-north", name: "Wajir Waqooyi", note: "Asha guud: horumarinta suuqyo xoolaha, sootirisda biyo, tababar ujuud yurub. Xidhiidhka: John Yusuf — john.yusuf@campaign.ke", population: 130070, voters: 27636, status: "verified" },
-  { id: "wajir-east", name: "Wajir Bari", note: "Degmada Affey hore (Wakilka, 1997–2002). Asha guud: boreysida xarumaha caafimaad, jidada sannadkii, ballaadhi TVET. Xidhiidhka: Fatima Hassan — f.hassan@campaign.ke", population: 112572, voters: 17517, status: "verified" },
+  { id: "wajir-east", name: "Wajir Bari", note: "Asha guud: boreysida xarumaha caafimaad, jidada sannadkii, ballaadhi TVET. Xidhiidhka: Fatima Hassan — f.hassan@campaign.ke", population: 112572, voters: 17517, status: "verified" },
   { id: "wajir-south", name: "Wajir Koonfur", note: "Asha guud: xoojinta abaarta, u xoojiyta kooxo xoolo, sida waxbarashada. Xidhiidhka: Mohamed Osman — m.osman@campaign.ke", population: 130070, voters: 27636, status: "verified" },
   { id: "wajir-west", name: "Wajir Galbeed", note: "Asha guud: kormeera dayuurada biyo, ilaalinta cudurka xoolaha, kooxo gaarka oo bay. Xidhiidhka: Amina Ali — amina.ali@campaign.ke", population: 91143, voters: 20400, status: "verified" },
   { id: "eldas", name: "Eldas", note: "Asha guud: sootirisda suuqyo, klinik caafimaad oo socota, forum nabad bulshada. Xidhiidhka: Hassan Mohamed — h.mohamed@campaign.ke", population: 80805, voters: 13677, status: "verified" },

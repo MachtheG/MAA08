@@ -1,4 +1,5 @@
 import type { Locale } from "./config";
+import { dawnCopy, type DawnCopy } from "./dawn";
 
 /**
  * Content dictionaries.
@@ -12,7 +13,7 @@ import type { Locale } from "./config";
  * remove the placeholder markers until the client confirms real copy.
  */
 
-export type Dictionary = {
+export type BaseDictionary = {
   meta: { title: string; description: string };
   nav: {
     brandLine1: string;
@@ -224,7 +225,7 @@ export type UiCopy = {
   };
 };
 
-const en: Dictionary = {
+const en: BaseDictionary = {
   meta: {
     title: "Mohamed Abdi Affey — for Governor, Wajir County",
     description:
@@ -536,7 +537,7 @@ const en: Dictionary = {
   },
 };
 
-const sw: Dictionary = {
+const sw: BaseDictionary = {
   meta: {
     title: "Mohamed Abdi Affey — Gavana wa Kaunti ya Wajir",
     description:
@@ -847,7 +848,7 @@ const sw: Dictionary = {
   },
 };
 
-const so: Dictionary = {
+const so: BaseDictionary = {
   meta: {
     title: "Mohamed Abdi Affey — Guddoomiyaha Gobolka Wajir",
     description:
@@ -1018,7 +1019,7 @@ const so: Dictionary = {
       kicker: "Waxyaaraha",
       title: "Asha Guud kwa Wajir",
       intro:
-        "Shan guud kwa Gobolka Wajir — oo lagu saleysan runta noolol gaarka ah, iyo sodon sanadood oo adeegta. Taasu waxay ku hoggaaminayso howsha kampein oo dhisid iyo xoojin gobolkeenna.",
+        "Lix mudnaan kwa Gobolka Wajir — oo lagu saleysan runta noolol gaarka ah, iyo sodon sanadood oo adeegta. Taasu waxay ku hoggaaminayso howsha kampein oo dhisid iyo xoojin gobolkeenna.",
       imageAlt: "Wajir oo ku jirta taallada Africa",
       helpHeading: "Kaga qayb gal asha guud",
       helpBody:
@@ -1042,7 +1043,7 @@ const so: Dictionary = {
       kicker: "Gobolka Wajir",
       title: "Shan bunge. Gobol mid. Qorshe kasta.",
       intro:
-        "Wajir waxaa lagu dhisay shan bunge iyo wadi labaatan. Xulo bunge si aad u aragto layni kampeinika — iyo noo sheeg waxaa loo baahan meela aad ku nooshahay.",
+        "Wajir waxaa lagu dhisay lix bunge iyo soddon wadi. Xulo bunge si aad u aragto layni kampeinika — iyo noo sheeg waxaa loo baahan meela aad ku nooshahay.",
       mapTitle: "Shan bunge, gobol mid",
       mapCaption:
         "Waxaa lagu sawir ramadhan bunge gobolka. Mipakan waa muuqaal kaliya — tiibiya data rasmi ee IEBC kahor oo ay daabacdo.",
@@ -1148,12 +1149,15 @@ const so: Dictionary = {
   },
 };
 
+/** The full dictionary: the original copy plus the "A New Dawn" strings. */
+export type Dictionary = BaseDictionary & { dawn: DawnCopy };
+
 export const dictionaries: Record<Locale, Dictionary> = {
-  en,
-  sw,
-  so,
+  en: { ...en, dawn: dawnCopy.en },
+  sw: { ...sw, dawn: dawnCopy.sw },
+  so: { ...so, dawn: dawnCopy.so },
 };
 
 export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale] ?? en;
+  return dictionaries[locale] ?? dictionaries.en;
 }

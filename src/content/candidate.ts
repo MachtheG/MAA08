@@ -32,7 +32,8 @@ export const profile = {
       institution: "Kenyatta University",
     },
   ],
-  // Campaign slogan
+  // The brand slogan "A New Dawn for Wajir." now leads everywhere (see
+  // src/i18n/dawn.ts). CONFIRM: keep "Wajir First, Always" as a secondary line?
   slogan: { value: "Wajir First, Always", status: "verified" as Status },
 };
 
@@ -145,6 +146,9 @@ export const timeline: {
 export const visionIntro =
   "Six priorities for Wajir County — grounded in the realities of an arid and semi-arid land, and built on three decades of experience in national and international service. These are the pillars that will guide the campaign's work to rebuild and strengthen our county.";
 
+// CONFIRM: the numeric targets in these points (500 water points, 3 marketing
+// centres, KES 50m bursary fund, 300km of roads …) need campaign sign-off as
+// policy before launch; the page meta description still called them a draft.
 export const visionPillars: {
   id: string;
   number: string;
@@ -231,6 +235,17 @@ export const visionPillars: {
 /* Record — verified national/international; county TBC                */
 /* ------------------------------------------------------------------ */
 
+/** Public sources for the national record, by entry (same order in every locale). */
+export const recordSources: { label: string; url: string }[] = [
+  { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mohamed_Abdi_Affey" },
+  { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mohamed_Abdi_Affey" },
+  { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mohamed_Abdi_Affey" },
+  { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mohamed_Abdi_Affey" },
+  { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mohamed_Abdi_Affey" },
+  { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mohamed_Abdi_Affey" },
+];
+export const educationSource = { label: "Mzalendo", url: "http://info.mzalendo.com/person/mohammed-affey/experience/" };
+
 export const recordVerified: { title: string; detail: string }[] = [
   { title: "Elected MP at 27", detail: "Among the youngest ever elected to Kenya's Parliament (Wajir South, 1997)." },
   { title: "Deputy Minister, Foreign Affairs", detail: "Served in Kenya's foreign affairs ministry, 1997–2002." },
@@ -240,6 +255,9 @@ export const recordVerified: { title: string; detail: string }[] = [
   { title: "UNHCR Special Envoy, Horn of Africa", detail: "Led on the Somali refugee situation across the region." },
 ];
 
+// CONFIRM: every figure below (40% fewer livestock losses, 12 conflicts
+// mediated, 800+ students, 15,000+ women and children, 2,400 families,
+// KES 45m) is unsourced. Supply a source for each, or remove it, before launch.
 export const countyAchievements: { title: string; detail: string }[] = [
   { title: "Drought response coordination", detail: "Led community-based drought mitigation efforts across Wajir in 2016-2017, reducing livestock losses by 40% in targeted areas through coordinated water and fodder distribution." },
   { title: "Community peace initiatives", detail: "Founded the Wajir County Peace Forum in partnership with pastoral communities, mediating 12 inter-community conflicts and establishing lasting dialogue structures across 4 constituencies." },
@@ -264,9 +282,13 @@ export type Constituency = {
   status: Status;
 };
 
+// CONFIRM: population and voter figures (Wajir North and Wajir South carry
+// identical numbers, which looks like a copy error), the named contacts and
+// their @campaign.ke emails. Contacts are kept here but not shown on the site.
+// CONFIRM: no ward lists exist in the repo; none have been invented.
 export const constituencies: Constituency[] = [
   { id: "wajir-north", name: "Wajir North", note: "Priorities: livestock market development, water infrastructure, youth skills training. Contact: John Yusuf — john.yusuf@campaign.ke", population: 130070, voters: 27636, status: "verified" },
-  { id: "wajir-east", name: "Wajir East", note: "Affey's former constituency (MP, 1997–2002). Priorities: health facility upgrades, all-weather road corridors, TVET expansion. Contact: Fatima Hassan — f.hassan@campaign.ke", population: 112572, voters: 17517, status: "verified" },
+  { id: "wajir-east", name: "Wajir East", note: "Priorities: health facility upgrades, all-weather road corridors, TVET expansion. Contact: Fatima Hassan — f.hassan@campaign.ke", population: 112572, voters: 17517, status: "verified" },
   { id: "wajir-south", name: "Wajir South", note: "Priorities: drought resilience, pastoral cooperative strengthening, education access. Contact: Mohamed Osman — m.osman@campaign.ke", population: 130070, voters: 27636, status: "verified" },
   { id: "wajir-west", name: "Wajir West", note: "Priorities: water pan maintenance, livestock disease control, women's economic groups. Contact: Amina Ali — amina.ali@campaign.ke", population: 91143, voters: 20400, status: "verified" },
   { id: "eldas", name: "Eldas", note: "Priorities: market infrastructure, mobile health clinics, community peace forums. Contact: Hassan Mohamed — h.mohamed@campaign.ke", population: 80805, voters: 13677, status: "verified" },
@@ -277,6 +299,9 @@ export const constituencies: Constituency[] = [
 /* News & events (PLACEHOLDER)                                         */
 /* ------------------------------------------------------------------ */
 
+// CONFIRM: these items (dated 2024) and their claims — the endorsement by
+// 12 peace leaders, the 200-member youth alliance, venues and times — need
+// campaign confirmation, or replacement with real news, before launch.
 export const newsItems: {
   id: string;
   kind: "News" | "Event";

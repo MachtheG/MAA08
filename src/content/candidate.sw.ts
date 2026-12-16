@@ -210,7 +210,7 @@ const countyAchievements: SiteContent["countyAchievements"] = [
 
 const constituencies: SiteContent["constituencies"] = [
   { id: "wajir-north", name: "Wajir Kaskazini", note: "Vipaumbele: kuendeleza masoko ya mifugo, miundombinu ya maji, mafunzo ya ujuzi kwa vijana. Mawasiliano: John Yusuf — john.yusuf@campaign.ke", population: 130070, voters: 27636, status: "verified" },
-  { id: "wajir-east", name: "Wajir Mashariki", note: "Eneo bunge la zamani la Affey (Mbunge, 1997–2002). Vipaumbele: kuboresha vituo vya afya, barabara za majira yote, kupanua TVET. Mawasiliano: Fatima Hassan — f.hassan@campaign.ke", population: 112572, voters: 17517, status: "verified" },
+  { id: "wajir-east", name: "Wajir Mashariki", note: "Vipaumbele: kuboresha vituo vya afya, barabara za majira yote, kupanua TVET. Mawasiliano: Fatima Hassan — f.hassan@campaign.ke", population: 112572, voters: 17517, status: "verified" },
   { id: "wajir-south", name: "Wajir Kusini", note: "Vipaumbele: ustahimilivu wa ukame, kuimarisha vyama vya ushirika vya wafugaji, kupata elimu. Mawasiliano: Mohamed Osman — m.osman@campaign.ke", population: 130070, voters: 27636, status: "verified" },
   { id: "wajir-west", name: "Wajir Magharibi", note: "Vipaumbele: matengenezo ya madimbwi ya maji, udhibiti wa magonjwa ya mifugo, vikundi vya kiuchumi vya wanawake. Mawasiliano: Amina Ali — amina.ali@campaign.ke", population: 91143, voters: 20400, status: "verified" },
   { id: "eldas", name: "Eldas", note: "Vipaumbele: miundombinu ya masoko, kliniki za afya zinazotembea, majukwaa ya amani ya kijamii. Mawasiliano: Hassan Mohamed — h.mohamed@campaign.ke", population: 80805, voters: 13677, status: "verified" },
