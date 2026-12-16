@@ -1,17 +1,15 @@
 # Image credits
 
-All photographs sourced from Unsplash under the Unsplash License
-(https://unsplash.com/license) — free for commercial and non-commercial use,
-no permission or attribution required. Attribution kept here as good practice.
+## Candidate portrait (affey-portrait.*)
+Cropped at full resolution from the client's brand kit, "Brand identity — A
+New Dawn" (the arch portrait, dawn sky included). CONFIRM: replace with a
+high-resolution transparent cut-out from the campaign's photographer.
 
-| File               | Subject                          | Source (Unsplash photo id) |
-|--------------------|----------------------------------|----------------------------|
-| acacia.jpg         | Lone acacia on golden savanna    | ptqvPlL7okc                |
-| highlands.jpg      | Warm arid highlands / valley     | BdeScpf3KJI                |
-| desert-expanse.jpg | Open semi-arid desert expanse    | kKxfELd_5pg                |
+## Candidate photographs (MohamedA0*.jpeg)
+Supplied with the repo. CONFIRM: rights clearance, and higher-resolution
+originals (most are under 50 KB).
 
-NOTE: These are ATMOSPHERIC / CONTEXT images only. They do NOT depict the
-candidate, his events, or Wajir County specifically. Replace with official,
-rights-cleared campaign photography of Mohamed Abdi Affey and Wajir before launch.
-The candidate portrait slots are intentionally left as placeholders pending
-official photos supplied by the campaign.
+## Unused atmospheric images
+acacia.jpg, highlands.jpg and desert-expanse.jpg (Unsplash License; photo ids
+ptqvPlL7okc, BdeScpf3KJI, kKxfELd_5pg) and Wajir Landscape.jpeg,
+WajirGoffice.jpg are not used by the current design.
