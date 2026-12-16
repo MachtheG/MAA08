@@ -1,223 +1,185 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { HomeHero } from "@/components/home/HomeHero";
+import { SixRays } from "@/components/home/SixRays";
+import { Timeline } from "@/components/Timeline";
+import { PriorityCard } from "@/components/PriorityCard";
+import { NewsCard } from "@/components/NewsCard";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Plate } from "@/components/ui/Plate";
-import { SectionHead } from "@/components/ui/SectionHead";
-import { Stamp } from "@/components/ui/Stamp";
-import { StatusBadge } from "@/components/ui/Status";
+import { SectionHead, Kicker } from "@/components/ui/SectionHead";
+import { DawnRule } from "@/components/brand/DawnRule";
+import { SunMark } from "@/components/brand/SunMark";
 import { useContent } from "@/content/useContent";
-import { wajirImages } from "@/content/imagery";
+import { contentEn } from "@/content/candidate";
+import { candidatePhotos } from "@/content/imagery";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
+/**
+ * The presentation page. Sections alternate paper → mist → paper … and
+ * never use a solid-colour background.
+ *
+ * Not carried over from the previous design, deliberately:
+ * - the pull quote: it was attributed to "Anonymous" and paraphrased the
+ *   site's own prose, so it cannot be attributed to the candidate. Removed
+ *   rather than invented. CONFIRM a real, sourced quote to restore it.
+ * - the key-numbers band: the repo has no sourced figures to show.
+ */
 export function HomeContent() {
   return (
     <>
       <HomeHero />
-      <Milestones />
-      <LandBand />
-      <VisionTeaser />
-      <StoryTeaser />
-      <PullQuote />
+      <SixRays />
+      <Service />
+      <Vision />
+      <Story />
+      <News />
       <CtaClose />
     </>
   );
 }
 
-const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
-
-/* --------------------------------------------------------------- */
-
-/**
- * The visa page: the record stamped in order, on one line that runs from
- * the first stamp to "Today" — so the visitor always sees where now is.
- */
-function Milestones() {
+/** Three decades in public service (white). */
+function Service() {
   const { t } = useLanguage();
-  const items = t.credibility.items;
-  const inks = ["red", "green", "red"] as const;
-  const tilts = [-5, 3, -2];
-
   return (
-    <section className="ruling bg-page py-section">
-      <Container>
-        <SectionHead title={t.credibility.heading} />
-
-        {/* One record line through every stamp, ending at home: the last
-            entry is today's, in green, and the line runs on to the date. */}
-        <ol className="relative mt-block grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:ml-[25%] lg:grid-cols-4">
-          <span aria-hidden="true" className="absolute bottom-0 left-[1.4rem] top-0 w-[3px] bg-ink-900/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[3.4rem] lg:h-[3px] lg:w-auto" />
-          {items.map((item, i) => {
-            const year = /^\d{4}$/.test(item.value) ? Number(item.value) : undefined;
-            return (
-              <li key={item.value} className="relative pl-12 lg:pl-0">
-                <Stamp figure={item.value} count={year} ink={inks[i % 3]} tilt={tilts[i % 3]} delay={i * 140} className="bg-page">
-                  {item.label}
-                </Stamp>
-              </li>
-            );
-          })}
-          <li className="relative pl-12 lg:pl-0">
-            <Stamp figure={t.timeline.presentLabel} ink="green" tilt={4} delay={items.length * 140} className="bg-page">
-              {t.hero.forOffice}
-            </Stamp>
-          </li>
-        </ol>
-
-        <p data-reveal style={delay(620)} className="mt-10 flex items-center justify-end gap-3 text-right font-display text-lead text-flag-green-dark lg:ml-[25%]">
-          <span aria-hidden="true" className="h-[3px] w-12 bg-flag-green" />
-          <time dateTime="2027-08-10">{t.ui.countdown.dateLine}</time>
-        </p>
-      </Container>
-    </section>
-  );
-}
-
-/** One full-width rest: the land itself, Malaba Hill in Wajir North. */
-function LandBand() {
-  return (
-    <section data-reveal aria-hidden="true" className="relative h-[46svh] min-h-64 overflow-hidden bg-cover sm:h-[60svh]">
-      <Image
-        src="/images/wajir/malaba-hill.jpg"
-        alt=""
-        fill
-        quality={60}
-        sizes="100vw"
-        className="land-photo object-cover object-[50%_40%]"
-      />
-    </section>
-  );
-}
-
-/** Priorities as an editorial ordered list, one wide row each. */
-function VisionTeaser() {
-  const { t } = useLanguage();
-  const { visionPillars } = useContent();
-  const featured = visionPillars.slice(0, 3);
-
-  return (
-    <section className="bg-page py-section">
+    <section className="bg-paper py-section">
       <Container>
         <SectionHead
-          label={t.ui.home.visionKicker}
-          title={t.ui.home.visionHeading}
-          aside={
-            <>
-              <StatusBadge status="draft" />
-              <span className="text-small text-text-muted">{t.ui.home.draftNotice}</span>
-            </>
-          }
+          kicker={t.dawn.timeline.kicker}
+          title={t.dawn.timeline.title}
+          action={<Button href="/record" variant="link">{t.ui.story.ctaRecord}</Button>}
         />
-
-        <ol className="mt-block lg:ml-[25%]">
-          {featured.map((p, i) => (
-            <li key={p.id} data-reveal style={delay(i * 90)} className="border-t-[3px] border-ink-900 first:border-t-[3px]">
-              <Link
-                href="/vision"
-                className="group grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-5 gap-y-2 py-8 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-8"
-              >
-                <span aria-hidden="true" className="row-span-2 font-display text-heading leading-none text-figure tabular sm:row-span-1">
-                  {p.number}
-                </span>
-                <span>
-                  <span className="block font-display text-lead text-ink-900 transition-colors group-hover:text-flag-green-dark">
-                    {p.title}
-                  </span>
-                  <span className="mt-2 block max-w-measure text-text-muted">{p.promise}</span>
-                </span>
-                <span className="col-start-2 inline-flex items-center gap-2 font-bold text-flag-green-dark sm:col-start-auto">
-                  {t.ui.home.readMore}
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className="transition-transform duration-(--duration-base) ease-(--ease-out-quart) group-hover:translate-x-1">
-                    <path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-        <div className="border-t-[3px] border-ink-900 pt-8 lg:ml-[25%]">
-          <Button href="/vision" variant="secondary">
-            {t.ui.home.seeAllPriorities.replace(/\s*→$/, "")}
-          </Button>
+        <div className="mt-block">
+          <Timeline />
         </div>
       </Container>
     </section>
   );
 }
 
-/** The facing page: the story told beside the candidate among Wajir's young people. */
-function StoryTeaser() {
+/** A vision for Wajir (mist): three numbered priority cards. */
+function Vision() {
+  const { t } = useLanguage();
+  const { visionPillars } = useContent();
+  const d = t.dawn.vision;
+  return (
+    <section className="bg-mist py-section">
+      <Container>
+        <SectionHead
+          kicker={d.kicker}
+          title={d.title}
+          intro={t.ui.vision.intro}
+          action={<Button href="/vision" variant="link">{d.seeAll}</Button>}
+        />
+        <ul className="mt-block grid gap-5 md:grid-cols-3">
+          {visionPillars.slice(0, 3).map((p, i) => (
+            <li key={p.id} data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
+              <PriorityCard id={p.id} number={p.number} title={p.title} summary={p.promise} readMore={d.readMore} />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+/** The Story (white): a rounded photograph and the existing introduction. */
+function Story() {
   const { t } = useLanguage();
   const { storyIntro } = useContent();
+  const d = t.dawn.story;
+  return (
+    <section className="bg-paper py-section">
+      <Container className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
+        <figure data-reveal className="lg:col-span-6">
+          {/* CONFIRM: a higher-resolution original of this photograph (533px wide). */}
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] bg-mist">
+            <Image
+              src={candidatePhotos.youth.src}
+              alt={d.photoAlt}
+              fill
+              quality={80}
+              sizes="(min-width: 1024px) 560px, 92vw"
+              className="object-cover object-[50%_30%] transition-transform duration-700 ease-(--ease-out-quart) hover:scale-[1.03]"
+            />
+          </div>
+        </figure>
+        <div className="lg:col-span-6">
+          <Kicker>{d.kicker}</Kicker>
+          <h2 data-reveal className="mt-5 max-w-[20ch] text-h2">
+            {d.title}
+          </h2>
+          <p data-reveal className="mt-6 max-w-[60ch] text-lead text-muted">
+            {storyIntro}
+          </p>
+          <div data-reveal className="mt-8">
+            <Button href="/story" variant="outline">
+              {d.readStory}
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** News preview (mist): the latest three items. */
+function News() {
+  const { t } = useLanguage();
+  const { newsItems } = useContent();
+  const d = t.dawn.news;
+  // Sort by the English dates (ids and order are identical across locales).
+  const when = (id: string) => Date.parse(contentEn.newsItems.find((n) => n.id === id)?.date ?? "") || 0;
+  const latest = [...newsItems].sort((a, b) => when(b.id) - when(a.id)).slice(0, 3);
+  if (latest.length === 0) return null;
 
   return (
-    <section className="bg-page-alt py-section">
+    <section className="bg-mist py-section">
       <Container>
-        <SectionHead label={t.ui.home.storyKicker} title={t.ui.home.storyHeading} />
-        <div className="mt-block grid items-start gap-block lg:grid-cols-12 lg:gap-x-10">
-          <Plate
-            src="/images/plates/affey-04.jpg"
-            alt={t.ui.home.heroPhotoAlt}
-            caption={t.ui.home.heroPhotoCaption}
-            ratio="16/10"
-            sizes="(max-width: 1024px) 92vw, 50vw"
-            className="lg:col-span-6 lg:col-start-4"
+        <SectionHead kicker={d.kicker} title={d.title} action={<Button href="/news" variant="link">{d.seeAll}</Button>} />
+        <ul className="mt-block grid gap-5 md:grid-cols-3">
+          {latest.map((n, i) => (
+            <li key={n.id} data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
+              <NewsCard kind={n.kind} title={n.title} date={n.date} excerpt={n.excerpt} status={n.status} />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+/** "This campaign belongs to Wajir." (white): a large mist card, not a band. */
+function CtaClose() {
+  const { t } = useLanguage();
+  const d = t.dawn.cta;
+  return (
+    <section className="bg-paper py-section">
+      <Container>
+        <div data-reveal className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-mist">
+          <DawnRule height={5} />
+          <SunMark
+            size="46%"
+            color="var(--navy)"
+            className="pointer-events-none absolute -bottom-[3%] -right-[6%] -z-10 h-auto opacity-[0.05]"
           />
-          <div className="lg:col-span-3">
-            <p data-reveal className="max-w-measure text-ink-700">{storyIntro}</p>
-            <div data-reveal style={delay(100)} className="mt-8">
-              <Button href="/story" variant="secondary">{t.ui.home.readFullStory}</Button>
+          <div className="px-7 py-14 sm:px-12 sm:py-16 lg:px-20 lg:py-24">
+            <Kicker>{d.kicker}</Kicker>
+            <h2 className="mt-5 max-w-[16ch] text-h2">{d.title}</h2>
+            <p className="mt-6 max-w-[52ch] text-lead text-muted">{d.body}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href="/get-involved#donate" variant="donate" size="lg">
+                {d.donate}
+              </Button>
+              <Button href="/get-involved" variant="primary" size="lg" arrow>
+                {d.involved}
+              </Button>
             </div>
           </div>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-/** The inside of the back cover: one statement, set large on green. */
-function PullQuote() {
-  const { t } = useLanguage();
-  return (
-    <section data-surface="cover" className="bg-cover py-section text-sand-50">
-      <Container>
-        <figure data-reveal className="lg:ml-[25%]">
-          <blockquote className="max-w-[34ch] font-display text-[clamp(1.375rem,1.05rem+1.1vw,2.125rem)] leading-[1.3]">
-            <span aria-hidden="true" className="mb-2 block text-heading leading-none text-ochre-300">“</span>
-            {t.ui.home.quote}
-          </blockquote>
-          <figcaption className="mt-6 text-sand-200">{t.ui.home.quoteAttribution}</figcaption>
-        </figure>
-      </Container>
-    </section>
-  );
-}
-
-/** The close: whose campaign this is, and the two ways to join it. */
-function CtaClose() {
-  const { t } = useLanguage();
-  return (
-    <section className="bg-page py-section">
-      <Container className="grid items-end gap-block lg:grid-cols-12 lg:gap-x-10">
-        <div className="lg:col-span-7">
-          <h2 data-reveal className="max-w-[14ch] text-display">{t.ui.home.ctaHeading}</h2>
-          <p data-reveal style={delay(100)} className="mt-6 max-w-measure text-lead text-ink-700">{t.ui.home.ctaBody}</p>
-          <div data-reveal style={delay(180)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button href="/get-involved#donate" size="lg">{t.ui.home.ctaSecondary}</Button>
-            <Button href="/get-involved" variant="secondary" size="lg">{t.ui.home.ctaPrimary}</Button>
-          </div>
-        </div>
-        <Plate
-          src={wajirImages.rooftops.src}
-          alt={wajirImages.rooftops.alt}
-          ratio="4/5"
-          sizes="(max-width: 1024px) 92vw, 34vw"
-          className="lg:col-span-4 lg:col-start-9"
-        />
       </Container>
     </section>
   );
