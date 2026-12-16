@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
             </div>
             <div style={{ display: "flex", marginTop: 40, fontFamily: "Unbounded", fontWeight: 700, fontSize: 40, color: "#120b59" }}>
               A NEW DAWN&nbsp;
-              <span style={{ backgroundImage: "linear-gradient(transparent 60%, #ffd27a 60%)" }}>FOR WAJIR.</span>
+              <span>FOR WAJIR.</span>
             </div>
           </div>
           <div

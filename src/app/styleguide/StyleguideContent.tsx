@@ -90,7 +90,7 @@ export function StyleguideContent() {
           <p className="text-small text-muted">Small · 14px captions and labels.</p>
           <Kicker>Kicker label</Kicker>
           <p className="font-display text-h2 font-bold text-navy">
-            A New Dawn <span className="marker">for Wajir.</span>
+            A New Dawn for Wajir.
           </p>
         </div>
       </Block>

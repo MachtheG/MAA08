@@ -51,7 +51,7 @@ export function SiteFooter() {
           <div className="lg:col-span-5">
             <AffeyLockup variant="full" kicker={d.lockup.kicker} subline={d.lockup.subline} />
             <p className="mt-10 font-display text-[1.25rem] font-extrabold uppercase leading-tight text-navy sm:text-[1.5rem]">
-              {d.slogan.lead} <span className="marker">{d.slogan.tail}</span>
+              {d.slogan.lead} {d.slogan.tail}
             </p>
             <p className="mt-2 text-muted">{d.somaliLine}</p>
             <p className="mt-6 flex items-center gap-3 font-display text-[1.25rem] font-black text-navy">

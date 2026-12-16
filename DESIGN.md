@@ -23,8 +23,8 @@ white space, sources on every claim, and no decoration that isn't the brand.
   them. No coloured or dark bands, and the footer is mist too.
 - Navy carries text, headings and primary actions. Plum is the small voice:
   kickers and accents. Sunrise orange is reserved for Donate. First Light and
-  Gold live in the sun mark, the dawn rule and the marker highlight under
-  "for Wajir.", never as text.
+  Gold live in the sun mark and the dawn rule, never as text. The slogan
+  "for Wajir." carries no highlight or underline.
 - The dawn gradient appears only behind portraits (`DawnArch`).
 
 ## Type
@@ -40,7 +40,7 @@ Instrument Sans for everything you read. Headlines are big and tight; body is
 | Utility bar | Top of every page | Election date, live countdown, #Affey2027 + flag, language switch. Mist. Scrolls away. |
 | Header | Sticky | Compact lock-up, nav (xl+), Get involved, Donate, menu. Hairline appears after scroll. |
 | Mobile menu | `<dialog>` | Large links, language switch, full-width Donate. Esc closes; focus returns. |
-| Hero | Home | AFFEY lock-up, slogan with marker, Somali line, Donate + Explore, dawn-arch portrait. |
+| Hero | Home | AFFEY lock-up, slogan (no underline), Somali line, Donate + Explore, dawn-arch portrait. |
 | Six rays | Home | Interactive sun: each ray links to its constituency on `/wards`. |
 | Timeline | Home, Story | Dated service record; vertical on phones, four-up on desktop. |
 | Cards | Vision, News, Record | Mist on white, white with hairline on mist. 24px radius. |

@@ -25,7 +25,7 @@ Tailwind's default palette is reset (`--color-*: initial`); only these exist.
 | `navy` | #120B59 | Headings, primary buttons, links, focus ring |
 | `plum` | #7A3F6E | Kickers, small accents, error text |
 | `sunrise` | #E0823A | **Donate fill only**, always with `ink` text; dawn-rule segment |
-| `first-light` | #FFD27A | Sun disc, `.marker` highlight, selection; never text on white |
+| `first-light` | #FFD27A | Sun disc, selection; never text on white. No highlight or underline under "for Wajir." |
 | `gold` | #D4A537 | Sun rays in the lock-up; never text |
 | `muted` | #55536E | Secondary text |
 | `--dawn` | `linear-gradient(180deg,#120B59 0%,#2A1A6B 35%,#7A3F6E 68%,#E0823A 100%)` | Portrait arch only (`bg-dawn`) |
@@ -84,7 +84,7 @@ top 9999. 8px base; sections `py-section` (64–144px); max width 1280
 | navy | mist | 15.54 | AA body |
 | navy | mist-2 | 15.40 | AA body |
 | navy | rule | 13.90 | AA body |
-| navy | first-light | 12.11 | AA body (`.marker`) |
+| navy | first-light | 12.11 | AA body (not used for text) |
 | navy | sunrise | 6.10 | AA body (hover states only) |
 | white | navy | 17.24 | AA body (primary button, menu) |
 | plum | paper | 7.60 | AA body (kickers, errors) |

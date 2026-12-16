@@ -54,7 +54,7 @@ export function HomeHero() {
             className="enter mt-7 font-display text-[clamp(1.5rem,1.15rem+1.5vw,2.5rem)] font-extrabold uppercase leading-[1.08] tracking-[-0.01em] text-navy"
             style={enter(260)}
           >
-            {d.slogan.lead} <span className="marker whitespace-nowrap">{d.slogan.tail}</span>
+            {d.slogan.lead} <span className="whitespace-nowrap">{d.slogan.tail}</span>
           </p>
           <p className="enter mt-3 text-[0.9375rem] font-medium text-plum" style={enter(300)}>
             {d.somaliLine}
