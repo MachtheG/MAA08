@@ -12,7 +12,9 @@ export type ButtonVariant = "donate" | "primary" | "outline" | "link";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-2 rounded-pill font-sans font-semibold leading-tight whitespace-nowrap";
+  // Labels stay on one line where they fit; on narrow phones a long label
+  // (Kiswahili, Somali) wraps inside the pill instead of overflowing it.
+  "group/btn inline-flex max-w-full items-center justify-center gap-2 rounded-pill py-2 text-center font-sans font-semibold leading-tight sm:whitespace-nowrap";
 
 export const buttonVariants: Record<ButtonVariant, string> = {
   donate: "lift-1 bg-sunrise text-ink hover:bg-[color-mix(in_oklab,var(--sunrise)_90%,var(--first-light))]",
@@ -23,7 +25,7 @@ export const buttonVariants: Record<ButtonVariant, string> = {
 
 export const buttonSizes: Record<Size, string> = {
   md: "min-h-12 px-6 text-[1rem]",
-  lg: "min-h-14 px-8 text-[1.0625rem]",
+  lg: "min-h-14 px-6 text-[1.0625rem] sm:px-8",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", size: Size = "md", className = "") {

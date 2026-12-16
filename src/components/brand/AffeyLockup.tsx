@@ -28,7 +28,7 @@ export function AffeyLockup({
         <SunMark size={40} color="var(--gold)" barColor="var(--navy)" />
         <span className="flex flex-col leading-none">
           <span className="font-display text-[1.375rem] font-black tracking-[-0.01em] text-navy">AFFEY</span>
-          <span className="mt-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-muted max-[400px]:hidden">{compactLine}</span>
+          <span className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted max-[439px]:hidden">{compactLine}</span>
         </span>
       </span>
     );

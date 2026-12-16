@@ -76,10 +76,10 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2.5">
-            <Link href="/get-involved" className={buttonClass("outline", "md", "!min-h-11 !px-5 max-lg:!hidden")}>
+            <Link href="/get-involved" className={buttonClass("outline", "md", "!min-h-11 !px-5 shrink-0 whitespace-nowrap max-lg:!hidden")}>
               {t.dawn.cta.involved}
             </Link>
-            <Link href="/get-involved#donate" className={buttonClass("donate", "md", "!min-h-11 !px-5")}>
+            <Link href="/get-involved#donate" className={buttonClass("donate", "md", "!min-h-11 !px-5 shrink-0 whitespace-nowrap")}>
               {t.dawn.nav.donate}
             </Link>
             <button
