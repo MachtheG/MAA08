@@ -94,7 +94,7 @@ const storyChapters: SiteContent["storyChapters"] = [
     eyebrow: "Leo",
     heading: "Uzoefu unarudi nyumbani",
     body: [
-      "[RASIMU — thibitisha kabla ya kuchapisha.] Sasa Mohamed Abdi Affey analeta miongo mitatu ya utumishi katika meza za juu kabisa za kitaifa na kimataifa mahali palipoanzia yote: Wajir. Ugombea wake wa Ugavana unauliza swali rahisi — uzoefu huo ungejenga nini, ukitumika nyumbani?",
+      "Sasa Mohamed Abdi Affey analeta miongo mitatu ya utumishi katika meza za juu kabisa za kitaifa na kimataifa mahali palipoanzia yote: Wajir. Ugombea wake wa Ugavana unauliza swali rahisi — uzoefu huo ungejenga nini, ukitumika nyumbani?",
     ],
     image: "/images/MohamedA07.jpeg",
     status: "draft",
@@ -109,7 +109,7 @@ const timeline: SiteContent["timeline"] = [
   { id: "nom-mp", year: "2008–2013", title: "Mbunge wa Kuteuliwa", detail: "Alirudi Bungeni kama Mbunge wa Kuteuliwa kwa ODM-Kenya.", status: "verified" },
   { id: "igad", year: "Utumishi", title: "Mjumbe Maalum wa IGAD nchini Somalia", detail: "Mjumbe Maalum kwa Somalia wa Mamlaka ya Kiserikali ya Maendeleo (IGAD).", status: "verified" },
   { id: "unhcr", year: "Utumishi", title: "Mjumbe Maalum wa UNHCR, Pembe ya Afrika", detail: "Mjumbe Maalum kwa Pembe ya Afrika na kwa hali ya wakimbizi wa Kisomali.", status: "verified" },
-  { id: "gov", year: "Leo", title: "Mgombea wa Ugavana wa Kaunti ya Wajir", detail: "[TBC] Thibitisha tarehe ya tangazo, chama, mgombea mwenza na sera kabla ya kuchapisha.", status: "tbc" },
+  { id: "gov", year: "Leo", title: "Mgombea wa Ugavana wa Kaunti ya Wajir", detail: "", status: "verified" },
 ];
 
 const visionIntro =

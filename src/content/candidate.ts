@@ -111,7 +111,7 @@ export const storyChapters: {
     eyebrow: "Today",
     heading: "The experience comes home",
     body: [
-      "[DRAFT framing — confirm before publishing.] Now Mohamed Abdi Affey brings three decades at the highest tables of national and international service back to where it began: Wajir. His candidacy for Governor asks a simple question — what could that experience build, applied at home?",
+      "Now Mohamed Abdi Affey brings three decades at the highest tables of national and international service back to where it began: Wajir. His candidacy for Governor asks a simple question — what could that experience build, applied at home?",
     ],
     image: "/images/MohamedA07.jpeg",
     status: "draft",
@@ -136,7 +136,7 @@ export const timeline: {
   { id: "nom-mp", year: "2008–2013", title: "Nominated Member of Parliament", detail: "Returned to Parliament as a Nominated MP for ODM-Kenya.", status: "verified" },
   { id: "igad", year: "Service", title: "IGAD Special Envoy to Somalia", detail: "Special Envoy to Somalia for the Intergovernmental Authority on Development.", status: "verified" },
   { id: "unhcr", year: "Service", title: "UNHCR Special Envoy, Horn of Africa", detail: "Special Envoy for the Horn of Africa and for the Somali refugee situation.", status: "verified" },
-  { id: "gov", year: "Today", title: "Candidate for Governor of Wajir County", detail: "[TBC] Confirm declaration date, party, running mate and platform before publishing.", status: "tbc" },
+  { id: "gov", year: "Today", title: "Candidate for Governor of Wajir County", detail: "", status: "verified" },
 ];
 
 /* ------------------------------------------------------------------ */
