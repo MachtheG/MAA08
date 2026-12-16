@@ -1,3 +1,18 @@
+# Redesign v3 — "A New Dawn"
+
+Branch `redesign/new-dawn`. Replaces v2 ("The Envoy's Passport", below) in full.
+
+- **Brand kit applied exactly.** Tokens, fonts (Unbounded + Instrument Sans) and rules in `CLAUDE.md`. White and mist surfaces only; no green, cream, Prata or heritage textures.
+- **New brand components** in `src/components/brand/`: six-ray `SunMark`, `AffeyLockup`, `DawnRule`, `DawnArch`, `FlagBadge`. The portrait is cropped from the kit PDF.
+- **New shell:** a utility bar (countdown, #Affey2027, language), a sticky header, a dialog mobile menu, and a mist footer.
+- **Home:** hero, interactive six rays, service timeline, vision, story, news and a closing call. The anonymous quote was removed.
+- **Inner pages rebuilt.** Record links a source on every card. /wards is retitled "Wajir's Six Constituencies", with a selector and map. News has filter pills. Get Involved has validated forms. There is a new 404 and `/styleguide` (noindex).
+- **Presentation mode** (`NEXT_PUBLIC_PRESENTATION_MODE=true`) hides every draft and to-confirm item.
+- **SEO:** page titles "Page · Affey for Governor 2027", canonical URLs, Open Graph and Twitter images (next/og), JSON-LD, sitemap, robots, and new icons.
+- **Checks:** lint and build are clean; axe reports 0 issues across 9 routes × 3 widths × 3 languages; no horizontal overflow at 375–1440.
+
+---
+
 # Redesign v2 — "The Envoy's Passport"
 
 Branch `redesign/v2`. Not pushed or deployed.

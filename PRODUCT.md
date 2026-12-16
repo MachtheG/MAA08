@@ -27,25 +27,25 @@ A son of Wajir who entered Parliament at 27 (1997), served as Kenya's Ambassador
 
 ## Capabilities and Constraints
 
-- Colour palette is locked to the existing tokens in `src/app/globals.css` (sand, ink, flag green/red/black, ochre). Tints, shades and alpha variants are allowed; new hues are not.
-- Copy is locked: no rewriting, inventing or deleting names, dates, claims or quotes. "Draft — for approval" / "To confirm" markers and the footer disclaimer stay.
+- Visual system is the brand kit "A New Dawn": the tokens, fonts and rules in `CLAUDE.md` and `src/styles/tokens.css`. White and mist surfaces only; no green; no hues outside the kit.
+- No invented names, dates, claims, figures or quotes. Draft and "To confirm" markers show in review builds and are hidden in presentation mode (`NEXT_PUBLIC_PRESENTATION_MODE=true`).
 - Performance budget: Lighthouse mobile ≥ 90 performance and 100 accessibility; mobile-first; no layout shift.
 - Layouts must hold equally in English, Kiswahili and Somali, whose strings run longer.
 
 ## Brand Commitments
 
-- Wajir County coat of arms in the header.
-- Kenyan flag colours used as rules and marks.
-- Campaign promise "Wajir First, Always."
-- Client's stated north star: "statesman meets the land" — a diplomat's gravitas grounded in Wajir's light, space and acacia landscape.
+- Slogan "A New Dawn for Wajir." with the Somali line "Waaberi Cusub · Our Vision, Our Future"; it leads, before the campaign promise "Wajir First, Always."
+- The six-ray sun: one ray per constituency, behind every portrait the same dawn sky.
+- The Kenyan flag appears only as the small flag badge beside #Affey2027.
+- No county coat of arms or official insignia (it could read as official endorsement).
 
 ## Evidence on Hand
 
 - Candidate photographs `public/images/MohamedA01.jpg`–`MohamedA07.jpeg`: not yet cleared for use; treat as placeholders and design so they can be swapped.
 - Landscape images `acacia.jpg`, `highlands.jpg`, `desert-expanse.jpg`, `Wajir Landscape.jpeg`: Unsplash stock, not of Wajir; placeholders until real Wajir photography arrives (see `public/images/CREDITS.md`).
-- `WajirCOA.jpeg` (coat of arms) and `WajirGoffice.jpg`.
+- `affey-portrait.*`: the arch portrait cropped from the brand kit PDF (a high-res transparent cut-out is still wanted). `WajirGoffice.jpg` is kept but unused.
 - Record and timeline content in `src/content/candidate.ts` with verification statuses.
-- No endorsements, testimonials or polling data exist; the home pull quote is attributed to "Anonymous". None may be fabricated.
+- No endorsements, testimonials or polling data exist; the home pull quote is attributed to "Anonymous". None may be fabricated. The anonymous pull quote has been removed from the home page.
 
 ## Product Principles
 
@@ -56,4 +56,4 @@ A son of Wajir who entered Parliament at 27 (1997), served as Kenya's Ambassador
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA contrast with the locked palette, visible focus states, full keyboard navigation including the menu and map, and complete `prefers-reduced-motion` support. Readable in bright outdoor light on small screens.
+WCAG 2.2 AA contrast with the kit palette (pairs and ratios listed in `CLAUDE.md`), visible focus states, full keyboard navigation including the menu and map, and complete `prefers-reduced-motion` support. Readable in bright outdoor light on small screens.
