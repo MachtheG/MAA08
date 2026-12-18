@@ -95,19 +95,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-rule pt-8 text-small text-muted lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-          <p className="shrink-0">{f.copyright}</p>
-          <p className="lg:max-w-[64ch] lg:text-right">
-            {f.credits}: {t.dawn.credit.town}, {t.dawn.credit.via}{" "}
-            <a className="underline hover:text-navy" href="https://commons.wikimedia.org/wiki/File:SPROUTING_BUILDINGS_IN_WAJIR.jpg" rel="noopener noreferrer">
-              Wikimedia Commons
-            </a>
-            ,{" "}
-            <a className="underline hover:text-navy" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">
-              CC BY-SA 4.0
-            </a>{" "}
-            {t.dawn.credit.cropped}.
-          </p>
+                <div className="mt-14 border-t border-rule pt-8 text-small text-muted">
+          <p>{f.copyright}</p>
         </div>
       </Container>
     </footer>
