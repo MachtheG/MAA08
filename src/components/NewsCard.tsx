@@ -33,7 +33,7 @@ export function NewsCard({
         <span className="kicker">{kind === "News" ? t.ui.news.kindNews : t.ui.news.kindEvent}</span>
         <span aria-hidden="true" className="size-1 rounded-full bg-rule" />
         <span className="inline-flex items-center gap-1.5 text-small text-muted">
-          <Icon name="calendar" size={16} />
+          {/* <Icon name="calendar" size={16} /> */}
           {/* {date} */}
         </span>
       </div>
