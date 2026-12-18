@@ -132,8 +132,10 @@ function News() {
   const { newsItems } = useContent();
   const d = t.dawn.news;
   // Sort by the English dates (ids and order are identical across locales).
-  const when = (id: string) => Date.parse(contentEn.newsItems.find((n) => n.id === id)?.date ?? "") || 0;
-  const latest = [...newsItems].sort((a, b) => when(b.id) - when(a.id)).slice(0, 3);
+  // const when = (id: string) => Date.parse(contentEn.newsItems.find((n) => n.id === id)?.date ?? "") || 0;
+  // const latest = [...newsItems].sort((a, b) => when(b.id) - when(a.id)).slice(0, 3);
+    // Show the first three items, in the order they appear in the content file.
+  const latest = newsItems.slice(0, 3);
   if (latest.length === 0) return null;
 
   return (
@@ -143,7 +145,7 @@ function News() {
         <ul className="mt-block grid gap-5 md:grid-cols-3">
           {latest.map((n, i) => (
             <li key={n.id} data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
-              <NewsCard kind={n.kind} title={n.title} date={n.date} excerpt={n.excerpt} status={n.status} />
+              <NewsCard kind={n.kind} title={n.title} excerpt={n.excerpt} status={n.status} />
             </li>
           ))}
         </ul>

@@ -9,7 +9,7 @@ import type { Status } from "@/content/candidate";
 export function NewsCard({
   kind,
   title,
-  date,
+  // date,
   excerpt,
   status,
   onWhite = false,
@@ -17,7 +17,7 @@ export function NewsCard({
 }: {
   kind: "News" | "Event";
   title: string;
-  date: string;
+  // date: string;
   excerpt: string;
   status: Status;
   onWhite?: boolean;
@@ -34,7 +34,7 @@ export function NewsCard({
         <span aria-hidden="true" className="size-1 rounded-full bg-rule" />
         <span className="inline-flex items-center gap-1.5 text-small text-muted">
           <Icon name="calendar" size={16} />
-          {date}
+          {/* {date} */}
         </span>
       </div>
       <Heading className="mt-5 font-sans text-[1.25rem] font-semibold leading-snug tracking-[-0.005em] text-navy">{title}</Heading>
