@@ -306,16 +306,15 @@ export const newsItems: {
   id: string;
   kind: "News" | "Event";
   title: string;
-  date: string;
   excerpt: string;
   status: Status;
 }[] = [
-  { id: "n1", kind: "News", title: "Affey launches gubernatorial campaign in Wajir", date: "July 15, 2024", excerpt: "Mohamed Abdi Affey formally announced his candidacy for Governor of Wajir County, pledging to bring three decades of national and international experience to serve his home county.", status: "verified" },
-  { id: "e1", kind: "Event", title: "Campaign rally — Wajir Town", date: "August 2, 2024", excerpt: "Join the campaign launch rally at Wajir Town Grounds. Meet candidates, learn about the vision for Wajir, and be part of the movement. Doors open at 9 AM.", status: "verified" },
-  { id: "n2", kind: "News", title: "Peace leaders endorse campaign vision", date: "July 28, 2024", excerpt: "A coalition of 12 community peace leaders from across Wajir County endorsed Mohamed Abdi Affey's vision for peace and development, citing his track record in conflict resolution.", status: "verified" },
-  { id: "e2", kind: "Event", title: "Ward conversation — Khorof Hamar", date: "August 5, 2024", excerpt: "Community conversation in Khorof Hamar ward on water, livestock, and local priorities. Start time: 3 PM at the ward office. Refreshments provided.", status: "verified" },
-  { id: "n3", kind: "News", title: "Youth alliance forms to support campaign", date: "August 1, 2024", excerpt: "Over 200 young Wajir residents launched the Wajir Youth Alliance, committing to door-to-door mobilisation and digital outreach across the six constituencies.", status: "verified" },
-  { id: "e3", kind: "Event", title: "Women's network launch — Wajir East", date: "August 8, 2024", excerpt: "The Women of Wajir network hosts its inaugural meeting in Wajir East constituency. Discussions on health, education and economic opportunity. 2 PM at Wajir East Health Centre.", status: "verified" },
+  { id: "n1", kind: "News", title: "Affey launches gubernatorial campaign in Wajir", excerpt: "Mohamed Abdi Affey formally announced his candidacy for Governor of Wajir County, pledging to bring three decades of national and international experience to serve his home county.", status: "verified" },
+  { id: "e1", kind: "Event", title: "Campaign rally — Wajir Town", excerpt: "Join the campaign launch rally at Wajir Town Grounds. Meet candidates, learn about the vision for Wajir, and be part of the movement. Doors open at 9 AM.", status: "verified" },
+  { id: "n2", kind: "News", title: "Peace leaders endorse campaign vision", excerpt: "A coalition of 12 community peace leaders from across Wajir County endorsed Mohamed Abdi Affey's vision for peace and development, citing his track record in conflict resolution.", status: "verified" },
+  { id: "e2", kind: "Event", title: "Ward conversation — Khorof Hamar", excerpt: "Community conversation in Khorof Hamar ward on water, livestock, and local priorities. Start time: 3 PM at the ward office. Refreshments provided.", status: "verified" },
+  { id: "n3", kind: "News", title: "Youth alliance forms to support campaign", excerpt: "Over 200 young Wajir residents launched the Wajir Youth Alliance, committing to door-to-door mobilisation and digital outreach across the six constituencies.", status: "verified" },
+  { id: "e3", kind: "Event", title: "Women's network launch — Wajir East", excerpt: "The Women of Wajir network hosts its inaugural meeting in Wajir East constituency. Discussions on health, education and economic opportunity. 2 PM at Wajir East Health Centre.", status: "verified" },
 ];
 
 /* ------------------------------------------------------------------ */

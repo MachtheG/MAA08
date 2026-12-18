@@ -171,7 +171,6 @@ const en: DawnCopy = {
     home: "Return home",
   },
   a11y: { primaryNav: "Primary", mobileNav: "Mobile", flag: "Flag of Kenya", newTab: "(opens in a new tab)" },
-  credit: { town: "Wajir town by Ahmed Abdi Muhumed", via: "via", cropped: "(cropped)" },
   recordCountyNote: "To confirm — each figure below needs a public source before launch.",
   wardsHeroAlt: "Rooftops and the main street of Wajir town.",
   titles: {
