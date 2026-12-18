@@ -63,7 +63,7 @@ export type DawnCopy = {
   /** Launch-safe wording used instead of draft-flavoured lines when NEXT_PUBLIC_PRESENTATION_MODE is on. */
   /** Screen-reader labels and small inline strings. */
   a11y: { primaryNav: string; mobileNav: string; flag: string; newTab: string };
-  credit: { town: string; via: string; cropped: string };
+  //credit: { town: string; via: string; cropped: string };
   recordCountyNote: string;
   wardsHeroAlt: string;
   /** Browser-tab titles, set on the client when the language changes. */
@@ -203,7 +203,7 @@ const sw: DawnCopy = {
     compactLine: "Gavana · Wajir 2027",
   },
   a11y: { primaryNav: "Kuu", mobileNav: "Simu", flag: "Bendera ya Kenya", newTab: "(inafunguka katika kichupo kipya)" },
-  credit: { town: "Mji wa Wajir na Ahmed Abdi Muhumed", via: "kupitia", cropped: "(imepunguzwa)" },
+  //credit: { town: "Mji wa Wajir na Ahmed Abdi Muhumed", via: "kupitia", cropped: "(imepunguzwa)" },
   recordCountyNote: "Ili kuthibitishwa — kila takwimu hapa chini inahitaji chanzo cha umma kabla ya kuzinduliwa.",
   wardsHeroAlt: "Paa za nyumba na barabara kuu ya mji wa Wajir.",
   titles: {
@@ -428,7 +428,7 @@ const so: DawnCopy = {
     home: "Ku noqo bogga hore",
   },
   a11y: { primaryNav: "Hagaha ugu weyn", mobileNav: "Hagaha taleefanka", flag: "Calanka Kenya", newTab: "(wuxuu ka furmayaa tab cusub)" },
-  credit: { town: "Magaalada Wajir, sawirka Ahmed Abdi Muhumed", via: "iyadoo laga helay", cropped: "(la gooyay)" },
+  //credit: { town: "Magaalada Wajir, sawirka Ahmed Abdi Muhumed", via: "iyadoo laga helay", cropped: "(la gooyay)" },
   recordCountyNote: "Waa la xaqiijin doonaa — tiro kasta oo hoos ku qoran waxay u baahan tahay il dadweyne kahor intaan la daah-furin.",
   wardsHeroAlt: "Saqafyada guryaha iyo waddada weyn ee magaalada Wajir.",
   titles: {
