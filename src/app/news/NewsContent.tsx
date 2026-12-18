@@ -56,7 +56,7 @@ export function NewsContent() {
               <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                 {shown.map((n, i) => (
                   <li key={n.id} data-reveal style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}>
-                    const sorted = newsItems;
+                                    <NewsCard headingLevel="h2" kind={n.kind} title={n.title} excerpt={n.excerpt} status={n.status} />
                   </li>
                 ))}
               </ul>
