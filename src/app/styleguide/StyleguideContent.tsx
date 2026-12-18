@@ -109,7 +109,7 @@ export function StyleguideContent() {
       <Block title="Cards" mist>
         <div className="grid gap-5 md:grid-cols-3">
           <PriorityCard id="water" number="01" title="Water & drought resilience" summary="Make reliable water a right, not a daily search — county-wide." readMore="Read more" />
-          <NewsCard kind="News" title="A news card on mist" date="1 January 2027" excerpt="News cards on mist are white with a hairline border." status="verified" />
+          <NewsCard kind="News" title="A news card on mist" excerpt="News cards on mist are white with a hairline border." status="verified" />
           <div className="rounded-[var(--radius-card)] bg-paper p-8 ring-1 ring-rule">
             <p className="font-semibold text-navy">Card on mist</p>
             <p className="mt-2 text-muted">White fill, hairline border, 24px radius. Cards on white use mist with no border.</p>
